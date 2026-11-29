@@ -40,6 +40,8 @@ To disable or uninstall, open **Settings → Extensions → Profile Buttons**, t
 
 ## Screenshots
 
-[Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png). Both use test profiles and chats.
+![Profile buttons above the chat input in Hermes WebUI](docs/screenshots/profile-buttons-in-use.png)
+
+Test screenshots: [Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png).
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md).
