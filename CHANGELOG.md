@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.4.2
+
+- Reopen the last chat without fetching the chat list for every profile.
+
+## 1.4.1
+
+- Keep an in-progress chat out of another profile’s sidebar when **All profiles** is off. Switching profiles does not stop the running chat.
+
+## 1.4.0
+
+- Reopen the last active chat in the selected profile and save the draft before switching.
