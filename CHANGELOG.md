@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+
+- Follow the WebUI language without reloading. Use Russian for Russian WebUI and English for all other languages.
+
 ## 1.4.2
 
 - Reopen the last chat without fetching the chat list for every profile.

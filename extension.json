@@ -2,7 +2,7 @@
   "id": "profile-buttons",
   "name": "Profile Buttons",
   "description": "Switch profiles from the Hermes WebUI chat input and resume the last chat with one click.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "author": "Local",
   "assets": {
     "scripts": [
