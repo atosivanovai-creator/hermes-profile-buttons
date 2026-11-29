@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Support all Hermes WebUI languages and switch with the interface without a reload.
+
 ## 1.4.3
 
-- Follow the WebUI language without reloading. Use Russian for Russian WebUI and English for all other languages.
+- Follow the WebUI language without reloading for supported languages.
 
 ## 1.4.2
 

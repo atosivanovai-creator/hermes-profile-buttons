@@ -4,20 +4,20 @@ Switch profiles in one click from a row above the chat input. Each button reopen
 
 - Use the gear to choose which profiles appear. Drag buttons to reorder them. These settings stay in the current browser.
 - Use **+ New profile** in the gear menu to open WebUI’s profile creation form.
-- The extension follows the WebUI language without a reload: Russian for Russian WebUI, English for all other languages. The native profile form follows WebUI’s own translations.
+- Supports all Hermes WebUI languages and follows the selected language without a reload.
 - The single-profile sidebar hides chats that WebUI reports as belonging to another profile. **All profiles** is unchanged.
 
 This is an unofficial extension for [Hermes WebUI](https://github.com/nesquena/hermes-webui), not Hermes Desktop, the Hermes dashboard, or Open WebUI.
 
 ## Install
 
-1. Download `profile-buttons-1.4.3.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
+1. Download `profile-buttons-1.5.0.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
 2. On the machine or container running WebUI, find its active state directory (`HERMES_WEBUI_STATE_DIR` if set, typically `$HERMES_HOME/webui` or `~/.hermes/webui`). Extract the `profile-buttons` directory into `<state-dir>/extensions/`.
 3. Add the entry below to `installed` in `<state-dir>/extension-install-manifest.json`. Preserve the other entries. If the file does not exist, create it with `{"version": 1, "installed": {}}` first.
 
 ```json
 "profile-buttons": {
-  "version": "1.4.3",
+  "version": "1.5.0",
   "files": [
     "README.md", "extension.json", "manifest.json",
     "assets/profile-buttons.js", "assets/profile-buttons.css", "SHA256SUMS"
@@ -43,6 +43,6 @@ To disable or uninstall, open **Settings → Extensions → Profile Buttons**, t
 
 ![Profile buttons above the chat input in Hermes WebUI](docs/screenshots/profile-buttons-in-use.png)
 
-Test screenshots: [Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [English settings](docs/screenshots/settings.png).
+Test screenshots: [Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [Settings](docs/screenshots/settings.png).
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md).

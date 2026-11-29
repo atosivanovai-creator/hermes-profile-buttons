@@ -32,6 +32,15 @@ async function main() {
     };
     const english = ['Select all', 'Clear selection', '+ New profile', 'Cancel', 'Save'];
     const russian = ['Выбрать все', 'Снять все', '+ Новый профиль', 'Отмена', 'Сохранить'];
+    // Independent UI expectations; compare the list with WebUI itself.
+    const headings = {
+      en: 'Profile buttons', it: 'Pulsanti dei profili', ja: 'プロフィールボタン',
+      ru: 'Профили в полосе', es: 'Botones de perfil', de: 'Profilschaltflächen',
+      zh: '个人配置按钮', 'zh-Hant': '設定檔按鈕', pt: 'Botões de perfil', ko: '프로필 버튼',
+      fr: 'Boutons de profil', cs: 'Tlačítka profilů', tr: 'Profil düğmeleri',
+      pl: 'Przyciski profili', vi: 'Nút hồ sơ',
+    };
+    assert.deepEqual((await page.evaluate(() => Object.keys(LOCALES))).sort(), Object.keys(headings).sort());
     await useLanguage('en');
     await gear.waitFor();
     assert.equal(await label(), 'Choose which profile buttons to show', 'English WebUI must give the extension English labels');
@@ -47,8 +56,28 @@ async function main() {
     assert.equal(await label(), 'Выбрать профили для этой полосы');
     assert.equal(await alpha.isChecked(), false);
     assert.equal(await alpha.evaluate(el => document.activeElement === el), true);
-    await useLanguage('es');
-    assert.match(await page.locator('html').getAttribute('lang'), /^es\b/);
+    for (const [code, heading] of Object.entries(headings)) {
+      await useLanguage(code);
+      assert.equal(await title.textContent(), heading, `Settings heading for ${code}`);
+      assert.equal(await alpha.isChecked(), false, `Unsaved selection for ${code}`);
+      assert.equal(await alpha.evaluate(el => document.activeElement === el), true, `Focus for ${code}`);
+      const hint = await dialog.locator('#hpb-config-description').textContent();
+      const buttons = await dialog.getByRole('button').allTextContents();
+      const view = {label: await label(), hint, buttons, tooltip: await alphaButton.getAttribute('title')};
+      assert.ok(view.tooltip.includes('alpha'), `Profile name interpolation for ${code}`);
+      assert.ok(view.label && view.hint && buttons.length === 5 && buttons.every(Boolean));
+      if (code === 'en') {
+        assert.deepEqual(buttons, english);
+      } else {
+        assert.notEqual(view.label, 'Choose which profile buttons to show', `Gear label for ${code}`);
+        assert.notEqual(buttons[4], 'Save', `Save button for ${code}`);
+        assert.notEqual(view.tooltip, 'Switch to profile alpha. Drag to reorder', `Tooltip for ${code}`);
+      }
+      if (code === 'zh') assert.equal(buttons[4], '保存');
+      if (code === 'zh-Hant') assert.equal(buttons[4], '儲存');
+    }
+    // A future WebUI locale not shipped by the extension must fall back to English.
+    await page.evaluate(() => { document.documentElement.lang = 'ar-SA'; });
     await assertDialog('Profile buttons', english);
     assert.equal(await alpha.isChecked(), false);
     await useLanguage('en');
@@ -77,7 +106,7 @@ async function main() {
     await useLanguage('ru');
     assert.equal(await status.textContent(), 'Не удалось открыть профиль. Повторите попытку.');
     assert.deepEqual(errors, []);
-    console.log('PASS: English and Russian follow WebUI; Spanish falls back to English; open-dialog selection, focus, reload, and live error translation work.');
+    console.log(`PASS: all ${Object.keys(headings).length} WebUI locales, English fallback, retained selection and focus, reload, and live error translation.`);
   } finally {
     await browser.close();
   }
