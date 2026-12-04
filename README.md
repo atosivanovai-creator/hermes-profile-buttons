@@ -2,22 +2,23 @@
 
 Switch profiles in one click from a row above the chat input. Each button reopens that profile’s last active WebUI chat, or its most recent non-empty chat if there is no saved one.
 
-- Use the gear to choose which profiles appear. Drag buttons to reorder them. These settings stay in the current browser.
+- Use the gear to choose which profiles appear and reorder them with the up and down buttons. You can also drag the pills with a mouse or press and hold a pill on a touch screen until it dims, then drag and release it. A quick tap still switches profiles, and a swipe scrolls the row. These settings stay in the current browser.
 - Use **+ New profile** in the gear menu to open WebUI’s profile creation form.
 - Supports all Hermes WebUI languages and follows the selected language without a reload.
-- The single-profile sidebar hides chats that WebUI reports as belonging to another profile. **All profiles** is unchanged.
+- If a remembered chat is unavailable, the extension tries another eligible chat. If the switch cannot finish, it restores the prior profile and chat when no newer navigation has taken over.
+- WebUI controls the conversations list. The profile row steps out of the way when a composer card or the terminal is open.
 
 This is an unofficial extension for [Hermes WebUI](https://github.com/nesquena/hermes-webui), not Hermes Desktop, the Hermes dashboard, or Open WebUI.
 
 ## Install
 
-1. Download `profile-buttons-1.5.0.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
+1. Download `profile-buttons-1.5.4.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
 2. On the machine or container running WebUI, find its active state directory (`HERMES_WEBUI_STATE_DIR` if set, typically `$HERMES_HOME/webui` or `~/.hermes/webui`). Extract the `profile-buttons` directory into `<state-dir>/extensions/`.
 3. Add the entry below to `installed` in `<state-dir>/extension-install-manifest.json`. Preserve the other entries. If the file does not exist, create it with `{"version": 1, "installed": {}}` first.
 
 ```json
 "profile-buttons": {
-  "version": "1.5.0",
+  "version": "1.5.4",
   "files": [
     "README.md", "extension.json", "manifest.json",
     "assets/profile-buttons.js", "assets/profile-buttons.css", "SHA256SUMS"
@@ -43,6 +44,6 @@ To disable or uninstall, open **Settings → Extensions → Profile Buttons**, t
 
 ![Profile buttons above the chat input in Hermes WebUI](docs/screenshots/profile-buttons-in-use.png)
 
-Test screenshots: [Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [Settings](docs/screenshots/settings.png).
+[Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [Settings](docs/screenshots/settings.png) · [Mobile with the on-screen keyboard open](docs/screenshots/mobile-keyboard-native.jpg)
 
-See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md).
+See [browser verification](tests/README.md), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md).

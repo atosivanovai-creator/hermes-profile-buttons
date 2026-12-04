@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.4
+
+- Remove unused translations and styles. No behavior changes from 1.5.3.
+
+## 1.5.3
+
+- Improve the contrast of settings error messages in light and dark skins.
+
+## 1.5.2
+
+- Press and hold a profile pill on a touch screen to drag it into a new position. A tap still switches profiles, and a swipe still scrolls the row.
+
+## 1.5.1
+
+- Recover from an unavailable destination chat or failed new-chat request without overriding a newer navigation.
+- Reorder profiles with keyboard or touch controls in Settings, and keep touch targets at least 44 px on tablets and phones.
+- Leave conversation visibility to WebUI and keep composer flyouts unobstructed.
+- Throttle passive profile refreshes and discard stale references to deleted profiles.
+
 ## 1.5.0
 
 - Support all Hermes WebUI languages and switch with the interface without a reload.

@@ -28,7 +28,7 @@ async function main() {
     const label = () => gear.getAttribute('aria-label');
     const assertDialog = async (heading, labels) => {
       assert.equal(await title.textContent(), heading);
-      assert.deepEqual(await dialog.getByRole('button').allTextContents(), labels);
+      assert.deepEqual(await dialog.locator('button[data-action]').allTextContents(), labels);
     };
     const english = ['Select all', 'Clear selection', '+ New profile', 'Cancel', 'Save'];
     const russian = ['Выбрать все', 'Снять все', '+ Новый профиль', 'Отмена', 'Сохранить'];
@@ -62,13 +62,16 @@ async function main() {
       assert.equal(await alpha.isChecked(), false, `Unsaved selection for ${code}`);
       assert.equal(await alpha.evaluate(el => document.activeElement === el), true, `Focus for ${code}`);
       const hint = await dialog.locator('#hpb-config-description').textContent();
-      const buttons = await dialog.getByRole('button').allTextContents();
+      const buttons = await dialog.locator('button[data-action]').allTextContents();
+      const move = await dialog.locator('.hpb-choice-row:has(input[data-profile="alpha"]) [data-move="up"]').getAttribute('aria-label');
       const view = {label: await label(), hint, buttons, tooltip: await alphaButton.getAttribute('title')};
       assert.ok(view.tooltip.includes('alpha'), `Profile name interpolation for ${code}`);
       assert.ok(view.label && view.hint && buttons.length === 5 && buttons.every(Boolean));
       if (code === 'en') {
         assert.deepEqual(buttons, english);
+        assert.equal(move, 'Move up: alpha');
       } else {
+        assert.notEqual(move, 'Move up: alpha', `Reorder button label for ${code}`);
         assert.notEqual(view.label, 'Choose which profile buttons to show', `Gear label for ${code}`);
         assert.notEqual(buttons[4], 'Save', `Save button for ${code}`);
         assert.notEqual(view.tooltip, 'Switch to profile alpha. Drag to reorder', `Tooltip for ${code}`);
@@ -102,9 +105,9 @@ async function main() {
     const globalList = '**/api/sessions?all_profiles=1&sidebar_source=webui&exclude_hidden=1';
     await page.route(globalList, route => route.fulfill({status: 503, json: {error: 'Test fixture'}}));
     await nav.locator('button[data-profile="beta"]').click();
-    await status.filter({hasText: 'Could not open this profile. Try again.'}).waitFor({state: 'attached'});
+    await status.filter({hasText: 'Could not open profile beta. Active profile: default'}).waitFor({state: 'attached'});
     await useLanguage('ru');
-    assert.equal(await status.textContent(), 'Не удалось открыть профиль. Повторите попытку.');
+    assert.match(await status.textContent(), /^Не удалось открыть профиль beta\..*default$/);
     assert.deepEqual(errors, []);
     console.log(`PASS: all ${Object.keys(headings).length} WebUI locales, English fallback, retained selection and focus, reload, and live error translation.`);
   } finally {
