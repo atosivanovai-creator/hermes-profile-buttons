@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const ID = 'hermes-profile-buttons';
+  const NAVIGATION_FAILED = Symbol('Profile Buttons navigation failed');
   const validName = name => typeof name === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(name);
 
   const COPY = {
@@ -26,14 +27,7 @@
       selectionError: "Could not save the selection. Check that your browser allows site storage.",
       formError: "Could not open the profile creation form.",
       profilesError: "Could not load profiles. Close this dialog and try again.",
-      chatsError: "Could not load chats for this profile",
-      crossProfileUnavailable: "Opening chats across profiles is unavailable",
       switching: "Switching to profile {name}",
-      openChatUnavailable: "Opening chats is unavailable",
-      switchError: "Could not switch profiles",
-      openChatError: "Could not open the chat for this profile",
-      newChatUnavailable: "Creating chats is unavailable",
-      openProfileError: "Could not open this profile",
       active: "Active profile: {name}",
       profileTip: "Switch to profile {name}",
       dragTip: "Drag to reorder",
@@ -60,14 +54,7 @@
       selectionError: "Impossibile salvare la selezione. Verifica che il browser consenta l’archiviazione dei dati del sito.",
       formError: "Impossibile aprire il modulo di creazione del profilo.",
       profilesError: "Impossibile caricare i profili. Chiudi questa finestra e riprova.",
-      chatsError: "Impossibile caricare le chat di questo profilo",
-      crossProfileUnavailable: "Non è possibile aprire chat di altri profili",
       switching: "Passaggio al profilo {name}",
-      openChatUnavailable: "Apertura delle chat non disponibile",
-      switchError: "Impossibile cambiare profilo",
-      openChatError: "Impossibile aprire la chat di questo profilo",
-      newChatUnavailable: "Creazione di chat non disponibile",
-      openProfileError: "Impossibile aprire questo profilo",
       active: "Profilo attivo: {name}",
       profileTip: "Passa al profilo {name}",
       dragTip: "Trascina per riordinare",
@@ -94,14 +81,7 @@
       selectionError: "選択内容を保存できませんでした。ブラウザーでサイトデータの保存が許可されているか確認してください。",
       formError: "プロフィール作成フォームを開けませんでした。",
       profilesError: "プロフィールを読み込めませんでした。この画面を閉じて、もう一度お試しください。",
-      chatsError: "このプロフィールのチャットを読み込めませんでした",
-      crossProfileUnavailable: "別のプロフィールのチャットは開けません",
       switching: "プロフィール {name} に切り替え中",
-      openChatUnavailable: "チャットを開けません",
-      switchError: "プロフィールを切り替えられませんでした",
-      openChatError: "このプロフィールのチャットを開けませんでした",
-      newChatUnavailable: "チャットを作成できません",
-      openProfileError: "このプロフィールを開けませんでした",
       active: "使用中のプロフィール: {name}",
       profileTip: "プロフィール {name} に切り替え",
       dragTip: "ドラッグして並べ替え",
@@ -128,14 +108,7 @@
       selectionError: "Не удалось сохранить выбор. Проверьте, разрешено ли браузеру сохранять данные сайта.",
       formError: "Не удалось открыть форму создания профиля.",
       profilesError: "Не удалось загрузить профили. Закройте окно и попробуйте ещё раз.",
-      chatsError: "Не удалось получить список чатов профиля",
-      crossProfileUnavailable: "Открытие чата между профилями недоступно",
       switching: "Переключение на профиль {name}",
-      openChatUnavailable: "Открытие чата недоступно",
-      switchError: "Не удалось переключить профиль",
-      openChatError: "Не удалось открыть чат профиля",
-      newChatUnavailable: "Создание чата недоступно",
-      openProfileError: "Не удалось открыть профиль",
       active: "Активный профиль: {name}",
       profileTip: "Переключить на профиль {name}",
       dragTip: "Перетащите мышью, чтобы изменить порядок",
@@ -162,14 +135,7 @@
       selectionError: "No se pudo guardar la selección. Comprueba que el navegador permita almacenar datos del sitio.",
       formError: "No se pudo abrir el formulario para crear perfiles.",
       profilesError: "No se pudieron cargar los perfiles. Cierra este cuadro de diálogo y vuelve a intentarlo.",
-      chatsError: "No se pudieron cargar los chats de este perfil",
-      crossProfileUnavailable: "No se pueden abrir chats de otros perfiles",
       switching: "Cambiando al perfil {name}",
-      openChatUnavailable: "No se pueden abrir chats",
-      switchError: "No se pudo cambiar de perfil",
-      openChatError: "No se pudo abrir el chat de este perfil",
-      newChatUnavailable: "No se pueden crear chats",
-      openProfileError: "No se pudo abrir este perfil",
       active: "Perfil activo: {name}",
       profileTip: "Cambiar al perfil {name}",
       dragTip: "Arrastra para reordenar",
@@ -196,14 +162,7 @@
       selectionError: "Die Auswahl konnte nicht gespeichert werden. Prüfen Sie, ob Ihr Browser das Speichern von Websitedaten zulässt.",
       formError: "Das Formular zum Erstellen eines Profils konnte nicht geöffnet werden.",
       profilesError: "Die Profile konnten nicht geladen werden. Schließen Sie dieses Fenster und versuchen Sie es erneut.",
-      chatsError: "Die Chats dieses Profils konnten nicht geladen werden",
-      crossProfileUnavailable: "Chats anderer Profile können nicht geöffnet werden",
       switching: "Wechsel zu Profil {name}",
-      openChatUnavailable: "Chats können nicht geöffnet werden",
-      switchError: "Das Profil konnte nicht gewechselt werden",
-      openChatError: "Der Chat dieses Profils konnte nicht geöffnet werden",
-      newChatUnavailable: "Chats können nicht erstellt werden",
-      openProfileError: "Dieses Profil konnte nicht geöffnet werden",
       active: "Aktives Profil: {name}",
       profileTip: "Zu Profil {name} wechseln",
       dragTip: "Zum Umsortieren ziehen",
@@ -230,14 +189,7 @@
       selectionError: "无法保存选择。请检查浏览器是否允许保存站点数据。",
       formError: "无法打开个人配置创建表单。",
       profilesError: "无法加载个人配置。请关闭此窗口后重试。",
-      chatsError: "无法加载此个人配置的聊天",
-      crossProfileUnavailable: "无法打开其他个人配置的聊天",
       switching: "正在切换到个人配置 {name}",
-      openChatUnavailable: "无法打开聊天",
-      switchError: "无法切换个人配置",
-      openChatError: "无法打开此个人配置的聊天",
-      newChatUnavailable: "无法新建聊天",
-      openProfileError: "无法打开此个人配置",
       active: "当前个人配置：{name}",
       profileTip: "切换到个人配置 {name}",
       dragTip: "拖动以调整顺序",
@@ -264,14 +216,7 @@
       selectionError: "無法儲存選擇。請確認瀏覽器允許儲存網站資料。",
       formError: "無法開啟設定檔建立表單。",
       profilesError: "無法載入設定檔。請關閉此視窗後再試一次。",
-      chatsError: "無法載入此設定檔的聊天",
-      crossProfileUnavailable: "無法開啟其他設定檔的聊天",
       switching: "正在切換至設定檔 {name}",
-      openChatUnavailable: "無法開啟聊天",
-      switchError: "無法切換設定檔",
-      openChatError: "無法開啟此設定檔的聊天",
-      newChatUnavailable: "無法新增聊天",
-      openProfileError: "無法開啟此設定檔",
       active: "目前的設定檔：{name}",
       profileTip: "切換至設定檔 {name}",
       dragTip: "拖曳以調整順序",
@@ -298,14 +243,7 @@
       selectionError: "Não foi possível salvar a seleção. Verifique se o navegador permite armazenar dados do site.",
       formError: "Não foi possível abrir o formulário de criação de perfil.",
       profilesError: "Não foi possível carregar os perfis. Feche esta janela e tente novamente.",
-      chatsError: "Não foi possível carregar as conversas deste perfil",
-      crossProfileUnavailable: "Não é possível abrir conversas de outros perfis",
       switching: "Alternando para o perfil {name}",
-      openChatUnavailable: "Não é possível abrir conversas",
-      switchError: "Não foi possível alternar de perfil",
-      openChatError: "Não foi possível abrir a conversa deste perfil",
-      newChatUnavailable: "Não é possível criar conversas",
-      openProfileError: "Não foi possível abrir este perfil",
       active: "Perfil ativo: {name}",
       profileTip: "Alternar para o perfil {name}",
       dragTip: "Arraste para reordenar",
@@ -332,14 +270,7 @@
       selectionError: "선택 사항을 저장하지 못했습니다. 브라우저에서 사이트 데이터 저장을 허용하는지 확인하세요.",
       formError: "프로필 생성 양식을 열지 못했습니다.",
       profilesError: "프로필을 불러오지 못했습니다. 이 창을 닫고 다시 시도하세요.",
-      chatsError: "이 프로필의 채팅을 불러오지 못했습니다",
-      crossProfileUnavailable: "다른 프로필의 채팅은 열 수 없습니다",
       switching: "{name} 프로필로 전환 중",
-      openChatUnavailable: "채팅을 열 수 없습니다",
-      switchError: "프로필을 전환하지 못했습니다",
-      openChatError: "이 프로필의 채팅을 열지 못했습니다",
-      newChatUnavailable: "채팅을 만들 수 없습니다",
-      openProfileError: "이 프로필을 열지 못했습니다",
       active: "활성 프로필: {name}",
       profileTip: "{name} 프로필로 전환",
       dragTip: "드래그하여 순서 변경",
@@ -366,14 +297,7 @@
       selectionError: "Impossible d’enregistrer la sélection. Vérifiez que votre navigateur autorise le stockage des données du site.",
       formError: "Impossible d’ouvrir le formulaire de création de profil.",
       profilesError: "Impossible de charger les profils. Fermez cette fenêtre et réessayez.",
-      chatsError: "Impossible de charger les conversations de ce profil",
-      crossProfileUnavailable: "Impossible d’ouvrir les conversations des autres profils",
       switching: "Passage au profil {name}",
-      openChatUnavailable: "L’ouverture de conversations n’est pas disponible",
-      switchError: "Impossible de changer de profil",
-      openChatError: "Impossible d’ouvrir la conversation de ce profil",
-      newChatUnavailable: "La création de conversations n’est pas disponible",
-      openProfileError: "Impossible d’ouvrir ce profil",
       active: "Profil actif : {name}",
       profileTip: "Passer au profil {name}",
       dragTip: "Faire glisser pour réorganiser",
@@ -400,14 +324,7 @@
       selectionError: "Výběr se nepodařilo uložit. Zkontrolujte, zda prohlížeč povoluje ukládání dat webu.",
       formError: "Formulář pro vytvoření profilu se nepodařilo otevřít.",
       profilesError: "Profily se nepodařilo načíst. Zavřete toto okno a zkuste to znovu.",
-      chatsError: "Chaty tohoto profilu se nepodařilo načíst",
-      crossProfileUnavailable: "Chaty jiných profilů nelze otevřít",
       switching: "Přepínání na profil {name}",
-      openChatUnavailable: "Chaty nelze otevřít",
-      switchError: "Profil se nepodařilo přepnout",
-      openChatError: "Chat tohoto profilu se nepodařilo otevřít",
-      newChatUnavailable: "Chaty nelze vytvářet",
-      openProfileError: "Tento profil se nepodařilo otevřít",
       active: "Aktivní profil: {name}",
       profileTip: "Přepnout na profil {name}",
       dragTip: "Přetažením změníte pořadí",
@@ -434,14 +351,7 @@
       selectionError: "Seçim kaydedilemedi. Tarayıcınızın site verilerini depolamaya izin verdiğini kontrol edin.",
       formError: "Profil oluşturma formu açılamadı.",
       profilesError: "Profiller yüklenemedi. Bu pencereyi kapatıp tekrar deneyin.",
-      chatsError: "Bu profilin sohbetleri yüklenemedi",
-      crossProfileUnavailable: "Başka profillerin sohbetleri açılamıyor",
       switching: "{name} profiline geçiliyor",
-      openChatUnavailable: "Sohbetler açılamıyor",
-      switchError: "Profil değiştirilemedi",
-      openChatError: "Bu profilin sohbeti açılamadı",
-      newChatUnavailable: "Sohbet oluşturulamıyor",
-      openProfileError: "Bu profil açılamadı",
       active: "Etkin profil: {name}",
       profileTip: "{name} profiline geç",
       dragTip: "Sırayı değiştirmek için sürükleyin",
@@ -468,14 +378,7 @@
       selectionError: "Nie udało się zapisać zaznaczenia. Sprawdź, czy przeglądarka pozwala zapisywać dane witryny.",
       formError: "Nie udało się otworzyć formularza tworzenia profilu.",
       profilesError: "Nie udało się wczytać profili. Zamknij to okno i spróbuj ponownie.",
-      chatsError: "Nie udało się wczytać rozmów tego profilu",
-      crossProfileUnavailable: "Nie można otwierać rozmów z innych profili",
       switching: "Przełączanie na profil {name}",
-      openChatUnavailable: "Nie można otwierać rozmów",
-      switchError: "Nie udało się zmienić profilu",
-      openChatError: "Nie udało się otworzyć rozmowy tego profilu",
-      newChatUnavailable: "Nie można tworzyć rozmów",
-      openProfileError: "Nie udało się otworzyć tego profilu",
       active: "Aktywny profil: {name}",
       profileTip: "Przełącz na profil {name}",
       dragTip: "Przeciągnij, aby zmienić kolejność",
@@ -502,14 +405,7 @@
       selectionError: "Không thể lưu lựa chọn. Hãy kiểm tra xem trình duyệt có cho phép lưu dữ liệu trang web hay không.",
       formError: "Không thể mở biểu mẫu tạo hồ sơ.",
       profilesError: "Không thể tải hồ sơ. Hãy đóng hộp thoại này rồi thử lại.",
-      chatsError: "Không thể tải các cuộc trò chuyện của hồ sơ này",
-      crossProfileUnavailable: "Không thể mở các cuộc trò chuyện của hồ sơ khác",
       switching: "Đang chuyển sang hồ sơ {name}",
-      openChatUnavailable: "Không thể mở cuộc trò chuyện",
-      switchError: "Không thể chuyển hồ sơ",
-      openChatError: "Không thể mở cuộc trò chuyện của hồ sơ này",
-      newChatUnavailable: "Không thể tạo cuộc trò chuyện",
-      openProfileError: "Không thể mở hồ sơ này",
       active: "Hồ sơ đang dùng: {name}",
       profileTip: "Chuyển sang hồ sơ {name}",
       dragTip: "Kéo để đổi thứ tự",
@@ -517,23 +413,23 @@
     },
   };
 
-  const EDITOR_KEYS = ['editorHint', 'moveUp', 'moveDown', 'emptySelection', 'switchFailedFor'];
+  const EDITOR_KEYS = ['editorHint', 'moveUp', 'moveDown', 'emptySelection', 'switchFailedFor', 'recoveryNeeded', 'singleProfileSettings', 'rollbackFailed'];
   const EDITOR_COPY = {
-    en: ['Choose which profiles to show and use the arrows to reorder them. Settings stay in this browser.', 'Move up', 'Move down', 'Select at least one profile.', 'Could not open profile {name}.'],
-    it: ['Scegli i profili da mostrare e usa le frecce per riordinarli. Le impostazioni restano in questo browser.', 'Sposta su', 'Sposta giù', 'Seleziona almeno un profilo.', 'Impossibile aprire il profilo {name}.'],
-    ja: ['表示するプロフィールを選び、矢印で並べ替えます。設定はこのブラウザーに保存されます。', '上へ移動', '下へ移動', 'プロフィールを1つ以上選んでください。', 'プロフィール「{name}」を開けませんでした。'],
-    ru: ['Выберите профили для показа и меняйте их порядок стрелками. Настройки сохраняются в этом браузере.', 'Переместить выше', 'Переместить ниже', 'Выберите хотя бы один профиль.', 'Не удалось открыть профиль {name}.'],
-    es: ['Elige qué perfiles mostrar y usa las flechas para reordenarlos. Los ajustes se guardan en este navegador.', 'Subir', 'Bajar', 'Selecciona al menos un perfil.', 'No se pudo abrir el perfil {name}.'],
-    de: ['Wähle die sichtbaren Profile aus und sortiere sie mit den Pfeilen. Die Einstellungen bleiben in diesem Browser.', 'Nach oben', 'Nach unten', 'Wähle mindestens ein Profil aus.', 'Profil {name} konnte nicht geöffnet werden.'],
-    zh: ['选择要显示的个人配置，并使用箭头调整顺序。设置仅保存在此浏览器中。', '上移', '下移', '请至少选择一个个人配置。', '无法打开个人配置 {name}。'],
-    'zh-Hant': ['選擇要顯示的設定檔，並使用箭頭調整順序。設定只儲存在此瀏覽器。', '上移', '下移', '請至少選擇一個設定檔。', '無法開啟設定檔 {name}。'],
-    pt: ['Escolha quais perfis mostrar e use as setas para mudar a ordem. As configurações ficam neste navegador.', 'Mover para cima', 'Mover para baixo', 'Selecione pelo menos um perfil.', 'Não foi possível abrir o perfil {name}.'],
-    ko: ['표시할 프로필을 선택하고 화살표로 순서를 바꾸세요. 설정은 이 브라우저에 저장됩니다.', '위로 이동', '아래로 이동', '프로필을 하나 이상 선택하세요.', '프로필 {name}을(를) 열 수 없습니다.'],
-    fr: ['Choisissez les profils à afficher et utilisez les flèches pour les réordonner. Les réglages restent dans ce navigateur.', 'Monter', 'Descendre', 'Sélectionnez au moins un profil.', 'Impossible d’ouvrir le profil {name}.'],
-    cs: ['Vyberte profily k zobrazení a seřaďte je pomocí šipek. Nastavení zůstane v tomto prohlížeči.', 'Posunout nahoru', 'Posunout dolů', 'Vyberte alespoň jeden profil.', 'Profil {name} se nepodařilo otevřít.'],
-    tr: ['Gösterilecek profilleri seçin ve sıralarını oklarla değiştirin. Ayarlar bu tarayıcıda saklanır.', 'Yukarı taşı', 'Aşağı taşı', 'En az bir profil seçin.', '{name} profili açılamadı.'],
-    pl: ['Wybierz profile do wyświetlenia i zmień ich kolejność strzałkami. Ustawienia pozostają w tej przeglądarce.', 'Przenieś w górę', 'Przenieś w dół', 'Wybierz co najmniej jeden profil.', 'Nie udało się otworzyć profilu {name}.'],
-    vi: ['Chọn hồ sơ muốn hiển thị và dùng các mũi tên để đổi thứ tự. Cài đặt được lưu trong trình duyệt này.', 'Chuyển lên', 'Chuyển xuống', 'Chọn ít nhất một hồ sơ.', 'Không thể mở hồ sơ {name}.'],
+    en: ['Choose which profiles to show and use the arrows to reorder them. Settings stay in this browser.', 'Move up', 'Move down', 'Select at least one profile.', 'Could not open profile {name}.', "The chat for profile {name} could not be opened. Choose a conversation or start a new chat.", "Profile Buttons settings cannot be edited in single-profile mode.", "Could not open profile {name} or restore the previous chat. Choose a conversation or start a new chat."],
+    it: ['Scegli i profili da mostrare e usa le frecce per riordinarli. Le impostazioni restano in questo browser.', 'Sposta su', 'Sposta giù', 'Seleziona almeno un profilo.', 'Impossibile aprire il profilo {name}.', "Impossibile aprire la chat del profilo {name}. Scegli una conversazione o avvia una nuova chat.", "Le impostazioni di Profile Buttons non sono modificabili in modalità profilo singolo.", "Impossibile aprire il profilo {name} o ripristinare la chat precedente. Scegli una conversazione o avvia una nuova chat."],
+    ja: ['表示するプロフィールを選び、矢印で並べ替えます。設定はこのブラウザーに保存されます。', '上へ移動', '下へ移動', 'プロフィールを1つ以上選んでください。', 'プロフィール「{name}」を開けませんでした。', "プロフィール {name} のチャットを開けませんでした。会話を選ぶか、新しいチャットを開始してください。", "単一プロフィールモードでは Profile Buttons の設定を変更できません。", "プロフィール「{name}」を開けず、前のチャットも復元できませんでした。会話を選ぶか、新しいチャットを開始してください。"],
+    ru: ['Выберите профили для показа и меняйте их порядок стрелками. Настройки сохраняются в этом браузере.', 'Переместить выше', 'Переместить ниже', 'Выберите хотя бы один профиль.', 'Не удалось открыть профиль {name}.', "Не удалось открыть чат профиля {name}. Выберите разговор или начните новый чат.", "В режиме одного профиля настройки Profile Buttons нельзя изменить.", "Не удалось открыть профиль {name} и восстановить предыдущий чат. Выберите разговор или начните новый чат."],
+    es: ['Elige qué perfiles mostrar y usa las flechas para reordenarlos. Los ajustes se guardan en este navegador.', 'Subir', 'Bajar', 'Selecciona al menos un perfil.', 'No se pudo abrir el perfil {name}.', "No se pudo abrir el chat del perfil {name}. Elige una conversación o inicia un chat nuevo.", "Los ajustes de Profile Buttons no se pueden editar en el modo de perfil único.", "No se pudo abrir el perfil {name} ni restaurar el chat anterior. Elige una conversación o inicia un chat nuevo."],
+    de: ['Wähle die sichtbaren Profile aus und sortiere sie mit den Pfeilen. Die Einstellungen bleiben in diesem Browser.', 'Nach oben', 'Nach unten', 'Wähle mindestens ein Profil aus.', 'Profil {name} konnte nicht geöffnet werden.', "Der Chat für Profil {name} konnte nicht geöffnet werden. Wähle eine Unterhaltung oder starte einen neuen Chat.", "Die Einstellungen von Profile Buttons lassen sich im Einzelprofilmodus nicht ändern.", "Das Profil {name} konnte nicht geöffnet und der vorherige Chat nicht wiederhergestellt werden. Wähle eine Unterhaltung oder starte einen neuen Chat."],
+    zh: ['选择要显示的个人配置，并使用箭头调整顺序。设置仅保存在此浏览器中。', '上移', '下移', '请至少选择一个个人配置。', '无法打开个人配置 {name}。', "无法打开个人配置 {name} 的聊天。请选择一个会话或开始新聊天。", "单配置模式下无法编辑 Profile Buttons 的设置。", "无法打开个人配置 {name}，也无法恢复之前的聊天。请选择一个会话或开始新聊天。"],
+    'zh-Hant': ['選擇要顯示的設定檔，並使用箭頭調整順序。設定只儲存在此瀏覽器。', '上移', '下移', '請至少選擇一個設定檔。', '無法開啟設定檔 {name}。', "無法開啟設定檔 {name} 的聊天。請選擇一段對話或開始新聊天。", "單一設定檔模式下無法編輯 Profile Buttons 的設定。", "無法開啟設定檔 {name}，也無法還原先前的聊天。請選擇一個對話或開始新聊天。"],
+    pt: ['Escolha quais perfis mostrar e use as setas para mudar a ordem. As configurações ficam neste navegador.', 'Mover para cima', 'Mover para baixo', 'Selecione pelo menos um perfil.', 'Não foi possível abrir o perfil {name}.', "Não foi possível abrir o chat do perfil {name}. Escolha uma conversa ou inicie um novo chat.", "As configurações do Profile Buttons não podem ser alteradas no modo de perfil único.", "Não foi possível abrir o perfil {name} nem restaurar a conversa anterior. Escolha uma conversa ou inicie um novo chat."],
+    ko: ['표시할 프로필을 선택하고 화살표로 순서를 바꾸세요. 설정은 이 브라우저에 저장됩니다.', '위로 이동', '아래로 이동', '프로필을 하나 이상 선택하세요.', '프로필 {name}을(를) 열 수 없습니다.', "{name} 프로필의 채팅을 열 수 없습니다. 대화를 선택하거나 새 채팅을 시작하세요.", "단일 프로필 모드에서는 Profile Buttons 설정을 변경할 수 없습니다.", "{name} 프로필을 열거나 이전 채팅을 복원하지 못했습니다. 대화를 선택하거나 새 채팅을 시작하세요."],
+    fr: ['Choisissez les profils à afficher et utilisez les flèches pour les réordonner. Les réglages restent dans ce navigateur.', 'Monter', 'Descendre', 'Sélectionnez au moins un profil.', 'Impossible d’ouvrir le profil {name}.', "Impossible d’ouvrir la discussion du profil {name}. Choisissez une conversation ou démarrez une nouvelle discussion.", "Les réglages de Profile Buttons ne peuvent pas être modifiés en mode profil unique.", "Impossible d’ouvrir le profil {name} ni de restaurer la discussion précédente. Choisissez une conversation ou démarrez un nouveau chat."],
+    cs: ['Vyberte profily k zobrazení a seřaďte je pomocí šipek. Nastavení zůstane v tomto prohlížeči.', 'Posunout nahoru', 'Posunout dolů', 'Vyberte alespoň jeden profil.', 'Profil {name} se nepodařilo otevřít.', "Chat profilu {name} se nepodařilo otevřít. Vyberte konverzaci nebo začněte nový chat.", "V režimu jednoho profilu nelze měnit nastavení Profile Buttons.", "Profil {name} se nepodařilo otevřít ani obnovit předchozí chat. Vyberte konverzaci nebo začněte nový chat."],
+    tr: ['Gösterilecek profilleri seçin ve sıralarını oklarla değiştirin. Ayarlar bu tarayıcıda saklanır.', 'Yukarı taşı', 'Aşağı taşı', 'En az bir profil seçin.', '{name} profili açılamadı.', "{name} profilinin sohbeti açılamadı. Bir konuşma seçin veya yeni bir sohbet başlatın.", "Tek profil modunda Profile Buttons ayarları düzenlenemez.", "{name} profili açılamadı ve önceki sohbet geri yüklenemedi. Bir konuşma seçin veya yeni bir sohbet başlatın."],
+    pl: ['Wybierz profile do wyświetlenia i zmień ich kolejność strzałkami. Ustawienia pozostają w tej przeglądarce.', 'Przenieś w górę', 'Przenieś w dół', 'Wybierz co najmniej jeden profil.', 'Nie udało się otworzyć profilu {name}.', "Nie udało się otworzyć czatu profilu {name}. Wybierz rozmowę lub rozpocznij nowy czat.", "Ustawień Profile Buttons nie można zmieniać w trybie jednego profilu.", "Nie udało się otworzyć profilu {name} ani przywrócić poprzedniego czatu. Wybierz rozmowę lub rozpocznij nowy czat."],
+    vi: ['Chọn hồ sơ muốn hiển thị và dùng các mũi tên để đổi thứ tự. Cài đặt được lưu trong trình duyệt này.', 'Chuyển lên', 'Chuyển xuống', 'Chọn ít nhất một hồ sơ.', 'Không thể mở hồ sơ {name}.', "Không thể mở cuộc trò chuyện của hồ sơ {name}. Chọn một cuộc trò chuyện hoặc bắt đầu cuộc trò chuyện mới.", "Không thể chỉnh sửa cài đặt Profile Buttons trong chế độ một hồ sơ.", "Không thể mở hồ sơ {name} hoặc khôi phục cuộc trò chuyện trước đó. Hãy chọn một cuộc trò chuyện hoặc bắt đầu cuộc trò chuyện mới."],
   };
 
   // WebUI sets <html lang> to the active locale's speech tag (for example,
@@ -561,9 +457,10 @@
     const composer = document.getElementById('composerBox');
     if (!composer || !composer.parentElement) return;
     const flyout = composer.parentElement.querySelector(':scope > .composer-flyout');
-    const nav = document.createElement('nav');
+    const nav = document.createElement('div');
     nav.id = ID;
     nav.hidden = true;
+    nav.setAttribute('role', 'toolbar');
     const list = document.createElement('div');
     list.className = 'hpb-list';
 
@@ -572,15 +469,39 @@
     const gear = document.createElement('button');
     gear.type = 'button';
     gear.className = 'hpb-configure';
-    gear.textContent = '\u2699\uFE0E';
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(svgNS, 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    const teeth = document.createElementNS(svgNS, 'polygon');
+    teeth.setAttribute('points', '10 2 14 2 15 5 17 6 20 5 22 9 20 11 20 13 22 15 20 19 17 18 15 19 14 22 10 22 9 19 7 18 4 19 2 15 4 13 4 11 2 9 4 5 7 6 9 5');
+    const hub = document.createElementNS(svgNS, 'circle');
+    hub.setAttribute('cx', '12');
+    hub.setAttribute('cy', '12');
+    hub.setAttribute('r', '3');
+    icon.append(teeth, hub);
+    gear.append(icon);
     gear.setAttribute('aria-haspopup', 'dialog');
     gear.disabled = !storage;
     const status = document.createElement('span');
     status.className = 'hpb-status';
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    nav.append(list, gear, status);
+    const scrollTrack = document.createElement('div');
+    scrollTrack.className = 'hpb-scroll-track';
+    scrollTrack.hidden = true;
+    scrollTrack.setAttribute('aria-hidden', 'true');
+    const scrollThumb = document.createElement('div');
+    scrollThumb.className = 'hpb-scroll-thumb';
+    scrollTrack.append(scrollThumb);
+    nav.append(list, gear, status, scrollTrack);
     (flyout || composer).insertAdjacentElement('beforebegin', nav);
+    const recovery = document.createElement('p');
+    recovery.id = 'hpb-recovery';
+    recovery.hidden = true;
+    recovery.setAttribute('role', 'status');
+    composer.insertAdjacentElement('afterend', recovery);
 
     let data = null;
     let lastFetch = 0;
@@ -588,13 +509,18 @@
     let pending = '';
     let renderedKey = '';
     let lastActive = '';
+    let toolbarFocus = null;
     let editor = null;
     let drag = null;
-    let suppressClick = false;
+    let dragClick = null;
     let composerLocked = false;
-    let transitionSource = '';
+    let draftOwner = null;
+    let failedChat = null;
+    let ownedLoad = null;
+    let switchToast = null;
     const mouse = window.matchMedia('(pointer: fine) and (hover: hover)');
     const recentSessionInTab = new Map();
+    const fallbackInTab = new Map();
     const textBindings = new WeakMap();
 
     function renderText(node) {
@@ -625,6 +551,7 @@
       gear.title = text(storage ? 'chooseProfiles' : 'storageRequired');
       for (const button of list.children) localizeButton(button);
       renderText(status);
+      renderText(recovery);
       editor?.localize();
     }
 
@@ -718,7 +645,6 @@
       const original = [...list.children].map(button => button.dataset.profile);
       const moved = original.filter(name => name !== current.button.dataset.profile);
       const index = current.before === null ? moved.length : moved.indexOf(current.before);
-      if (index < 0) return;
       moved.splice(index, 0, current.button.dataset.profile);
       if (JSON.stringify(moved) === JSON.stringify(original)) { setText(status, 'orderUnchanged'); return; }
       const visible = new Set(original);
@@ -754,7 +680,6 @@
         try { list.setPointerCapture(drag.pointerId); } catch (_) { finishDrag(); return; }
       }
       drag.started = true;
-      suppressClick = true;
       drag.button.classList.add('hpb-dragging');
       nav.classList.add('hpb-reordering');
       setText(status, 'moving', drag.button.dataset.profile);
@@ -771,10 +696,17 @@
       return Math.hypot(drag.x - drag.startX, drag.y - drag.startY);
     }
 
+    function guardDragClick(kind, pointerId) {
+      const guard = {kind, pointerId};
+      dragClick = guard;
+      // Suppress only the compatibility click from this release.
+      setTimeout(() => { if (dragClick === guard) dragClick = null; }, 0);
+    }
+
     list.addEventListener('pointerdown', event => {
+      dragClick = null;
       if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
       finishDrag();
-      suppressClick = false;
       trackDrag('mouse', event.target, event, event.pointerId);
     });
     window.addEventListener('pointermove', event => {
@@ -789,15 +721,17 @@
     window.addEventListener('pointerup', event => {
       if (event.pointerType !== 'mouse' || event.button !== 0) return;
       if (drag?.kind === 'mouse' && event.pointerId === drag.pointerId) {
+        if (drag.started) guardDragClick('mouse', event.pointerId);
         moveContact(event);
         updateDropMark();
         finishDrag(true);
       }
-      // The compatibility click follows pointerup before the next task.
-      setTimeout(() => { suppressClick = false; }, 0);
     });
     const cancelMouseDrag = event => {
-      if (drag?.kind === 'mouse' && drag.pointerId === event.pointerId) finishDrag();
+      if (drag?.kind === 'mouse' && drag.pointerId === event.pointerId) {
+        dragClick = null;
+        finishDrag();
+      }
     };
     window.addEventListener('pointercancel', cancelMouseDrag);
     list.addEventListener('lostpointercapture', cancelMouseDrag);
@@ -813,10 +747,10 @@
     list.addEventListener('touchstart', event => {
       if (event.touches.length !== 1) return;
       finishDrag();
-      suppressClick = false;
+      dragClick = null;
       const contact = event.changedTouches[0];
       trackDrag('touch', event.target, contact, contact.identifier);
-      if (drag) drag.hold = setTimeout(beginDrag, 400);
+      if (drag) drag.hold = setTimeout(beginDrag, 500);
     }, {passive: true});
     list.addEventListener('touchmove', event => {
       const contact = heldTouch(event);
@@ -834,18 +768,25 @@
     list.addEventListener('touchend', event => {
       const contact = heldTouch(event);
       if (!contact) return;
-      if (drag.started) event.preventDefault();
+      if (drag.started) {
+        event.preventDefault();
+        guardDragClick('touch');
+      }
       moveContact(contact);
       const moved = !!drag.frame;
       if (moved) updateDropMark();
       finishDrag(moved);
     }, {passive: false});
-    list.addEventListener('touchcancel', event => { if (heldTouch(event)) finishDrag(); });
+    list.addEventListener('touchcancel', event => { dragClick = null; if (heldTouch(event)) finishDrag(); });
     list.addEventListener('contextmenu', event => {
       if (drag?.kind === 'touch') event.preventDefault();
     });
     list.addEventListener('click', event => {
-      if (suppressClick && event.detail !== 0) { event.preventDefault(); event.stopImmediatePropagation(); }
+      if (!dragClick || event.detail === 0) return;
+      const fromTouch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
+      const matches = dragClick.kind === 'touch' ? fromTouch : !fromTouch &&
+        (!event.pointerType || (event.pointerType === 'mouse' && event.pointerId === dragClick.pointerId));
+      if (matches) { dragClick = null; event.preventDefault(); event.stopImmediatePropagation(); }
     }, true);
     list.addEventListener('dragstart', event => event.preventDefault());
     document.addEventListener('keydown', event => {
@@ -880,12 +821,22 @@
       error.className = 'hpb-dialog-error';
       error.setAttribute('role', 'alert');
       error.hidden = true;
+      function clearEmptyWarning() {
+        if (textBindings.get(error)?.[0] === 'emptySelection' && choices.querySelector('input:checked')) {
+          error.hidden = true;
+          setText(error);
+        }
+      }
+      choices.addEventListener('change', clearEmptyWarning);
       const footer = document.createElement('div');
       footer.className = 'hpb-dialog-footer';
       const additions = document.createElement('div');
       additions.className = 'hpb-dialog-add';
       const createNote = document.createElement('p');
       const rows = () => [...choices.children];
+      const rosterKey = names => JSON.stringify([...names].sort());
+      let editorRoster = null;
+      const fail = key => { setText(error, key); error.hidden = false; };
       function updateMoveControls() {
         const ordered = rows();
         ordered.forEach((row, i) => {
@@ -925,11 +876,13 @@
       }
       const all = action('all', 'all', tools, () => {
         for (const box of choices.querySelectorAll('input[data-profile]')) box.checked = true;
+        clearEmptyWarning();
       });
       const none = action('none', 'none', tools, () => {
         for (const box of choices.querySelectorAll('input[data-profile]')) box.checked = false;
       });
       const create = action('newProfile', 'create-profile', additions, () => {
+        if (!editorRoster || !editableProfileList(data)) return fail('profilesError');
         if (typeof openProfileCreate !== 'function') {
           setText(error, 'newProfileUnavailable');
           error.hidden = false;
@@ -937,17 +890,33 @@
         }
         dialog.close('create-profile');
       });
-      create.disabled = typeof openProfileCreate !== 'function';
+      create.disabled = true;
       const localizeCreateTitle = () => {
-        create.title = text(create.disabled ? 'newProfileUnavailable' : 'newProfileHint');
-        setText(createNote, create.disabled ? 'newProfileUnavailable' : 'newProfileHint');
+        const key = typeof openProfileCreate !== 'function' ? 'newProfileUnavailable' : 'newProfileHint';
+        create.title = text(key);
+        setText(createNote, key);
       };
       localizeCreateTitle();
       additions.append(createNote);
       action('cancel', 'cancel', footer, () => dialog.close());
-      const save = action('save', 'save', footer, () => {
+      const save = action('save', 'save', footer, async () => {
+        if (!editorRoster || save.disabled) return;
+        if (!choices.querySelector('input:checked')) return fail('emptySelection');
+        save.disabled = true;
+        // A fresh, full response is required at the write boundary, not just
+        // when the modal opens. Do not validate against a cached partial list.
+        if (loading) await loading;
+        if (!dialog.open) return;
+        const latest = await refresh(true);
+        if (!dialog.open) return;
+        if (!editableProfileList(latest) || latest !== data ||
+            rosterKey(availableProfiles().map(profile => profile.name)) !== editorRoster) {
+          editorRoster = null;
+          all.disabled = none.disabled = create.disabled = true;
+          return fail(latest?.single_profile_mode === true ? 'singleProfileSettings' : 'profilesError');
+        }
+        save.disabled = false;
         const names = [...choices.querySelectorAll('input[data-profile]:checked')].map(box => box.dataset.profile);
-        const fail = key => { setText(error, key); error.hidden = false; };
         if (!names.length) return fail('emptySelection');
         const oldOrder = storage.get('profileOrder', null);
         const shown = rows().map(row => row.querySelector('input').dataset.profile);
@@ -995,13 +964,20 @@
         }, 0);
       }, {once: true});
       try { dialog.showModal(); } catch (_) { dialog.remove(); editor = null; gear.setAttribute('aria-expanded', 'false'); finish(); return closed; }
-      refresh(true).then(() => {
+      refresh(true).then(result => {
         if (!dialog.isConnected || !dialog.open) return;
-        if (!data) { setText(choices, 'profilesError'); return; }
+        if (result?.single_profile_mode === true) {
+          dialog.close();
+          if (typeof showToast === 'function') showToast(text('singleProfileSettings'));
+          return;
+        }
+        if (!editableProfileList(result) || result !== data) { setText(choices, 'profilesError'); return; }
         const selected = selection();
+        const profiles = orderedProfiles(availableProfiles());
+        editorRoster = rosterKey(profiles.map(profile => profile.name));
         textBindings.delete(choices);
         choices.replaceChildren();
-        for (const profile of orderedProfiles(availableProfiles())) {
+        for (const profile of profiles) {
           const row = document.createElement('div');
           row.className = 'hpb-choice-row';
           const label = document.createElement('label');
@@ -1018,6 +994,7 @@
         }
         updateMoveControls();
         all.disabled = none.disabled = save.disabled = false;
+        create.disabled = typeof openProfileCreate !== 'function';
         choices.querySelector('input')?.focus({preventScroll: true});
       });
       return closed;
@@ -1045,6 +1022,8 @@
     }
 
     const sessionStorageKey = name => `lastSession:${name}`;
+    const fallbackKey = name => `temporaryFallback:${name}`;
+    const savedSession = name => recentSessionInTab.get(name) ?? storage?.get(sessionStorageKey(name), null);
     const validSessionId = sid => typeof sid === 'string' && /^[A-Za-z0-9_-]+$/.test(sid);
     const sessionProfile = session => session.profile || 'default';
     const currentSession = () => typeof S !== 'undefined' ? S.session : null;
@@ -1056,18 +1035,65 @@
     const ownsSession = (session, name) => !!session && (sessionProfile(session) === name ||
       (sessionProfile(session) === 'default' && (data?.profiles || []).some(p => p?.name === name && p.is_default === true)));
 
+    // Both supported host loaders flush #msg before adopting a different SID.
+    // After metadata-only adoption #msg can still hold the previous chat's draft.
+    // Keep the host flush for a verified owner; do not replace or clear any
+    // stored draft for an unconfirmed chat. Outside a transition this is a no-op.
+    if (typeof _saveComposerDraftNow === 'function') {
+      const saveHostDraft = _saveComposerDraftNow;
+      _saveComposerDraftNow = function (sid, ...args) {
+        if (draftOwner !== null && (sid !== draftOwner || !ownsSession(currentSession(), activeProfile()))) {
+          return Promise.resolve();
+        }
+        return saveHostDraft.call(this, sid, ...args);
+      };
+    }
+
+    function adoptEmptyChat(session) {
+      const sid = session.session_id;
+      if (draftOwner !== null && draftOwner !== sid && typeof _restoreComposerDraft === 'function') {
+        _restoreComposerDraft(null, sid);
+      }
+      draftOwner = pending ? sid : null;
+    }
+
+    function clearSwitchToast() {
+      const toast = document.getElementById('toast');
+      if (switchToast && toast?.firstChild === switchToast && typeof dismissToast === 'function') dismissToast(toast);
+      switchToast = null;
+    }
+
+    function setRecoveryText(element, active) {
+      if (failedChat?.target) setText(element, 'rollbackFailed', failedChat.target, active);
+      else setText(element, 'recoveryNeeded', active);
+    }
+
     // Prevent sending the source draft under destination credentials, even if
     // rollback itself fails. Never release an inert state we didn't set.
     function syncComposerSafety() {
       const session = currentSession();
       const active = activeProfile();
-      const mismatch = session?.session_id && session.session_id === transitionSource &&
-        validName(active) && !ownsSession(session, active);
-      if (mismatch && (pending || composerLocked) && !composer.inert) {
+      // Normal chat visits acknowledge readiness in the loaded hook. Native
+      // New Chat installs an empty conversation without emitting that hook.
+      if (failedChat && !pending && session?.session_id && session.session_id !== failedChat.sid &&
+          ownsSession(session, active) && !creatingSession() && !loadingSession() && !usableSession(session)) {
+        adoptEmptyChat(session);
+        failedChat = null;
+      }
+      const mismatch = session?.session_id && validName(active) && !ownsSession(session, active);
+      const blocked = failedChat || pending || (composerLocked && mismatch);
+      if (blocked && !composer.inert) {
         composer.inert = composerLocked = true;
-      } else if (!mismatch && composerLocked) {
+      } else if (!blocked && composerLocked) {
         composer.inert = composerLocked = false;
       }
+      // The pending pill and live status already announce a normal switch.
+      // Keep input safety independent of the visible recovery layout.
+      const showRecovery = Boolean(failedChat || (composerLocked && mismatch && !pending));
+      composer.classList.toggle('hpb-composer-locked', showRecovery);
+      recovery.hidden = !showRecovery;
+      if (showRecovery) setRecoveryText(recovery, active);
+      else if (recovery.textContent) setText(recovery);
     }
 
     function usableSession(session, hasMessages = false) {
@@ -1078,26 +1104,67 @@
           session.has_pending_user_message || session.pending_user_message);
     }
 
-    function rememberCurrentSession(session) {
+    function forgetFallback(name) {
+      fallbackInTab.delete(name);
+      const key = fallbackKey(name);
+      if (storage?.get(key, null)) storage.remove(key);
+    }
+
+    function rememberFallback(name, saved, sid) {
+      if (savedSession(name) !== saved) return;
+      const fallback = {saved, sid};
+      if (storage?.set(fallbackKey(name), fallback)) fallbackInTab.delete(name);
+      else fallbackInTab.set(name, fallback);
+    }
+
+    function rememberCurrentSession(session, explicit = false) {
       const name = activeProfile();
       if (!validName(name) || session !== currentSession() ||
           !usableSession(session, typeof S !== 'undefined' && S.messages?.length > 0)) return;
       if (!ownsSession(session, name)) return;
       const sid = session.session_id;
       const key = sessionStorageKey(name);
+      const fallback = fallbackInTab.get(name) ?? storage?.get(fallbackKey(name), null);
+      // Reloading or departing an automatically opened fallback is not the
+      // user's choice to replace the saved chat after a transient failure.
+      if (fallback && fallback.saved === savedSession(name) && fallback.sid === sid && !explicit) return;
+      forgetFallback(name);
       if (storage?.get(key, null) === sid) recentSessionInTab.delete(name);
       else if (storage?.set(key, sid) && storage.get(key, null) === sid) recentSessionInTab.delete(name);
       else recentSessionInTab.set(name, sid);
     }
 
-    window.registerHermesSessionOpenHandler?.((_sid, session, event) => {
+    const tracksSessionOpen = typeof window.registerHermesSessionOpenHandler === 'function';
+    window.registerHermesSessionOpenHandler?.((sid, session, event) => {
       // The native cross-profile retry uses force + skipProfileResolve. Normal
       // background refreshes should not count as the user visiting a chat.
       const opts = event.opts || {};
-      if (event.loaded && (!opts.force || opts.skipProfileResolve) && !opts.externalRefreshReason) {
-        rememberCurrentSession(session);
+      if (event.preload && event.opts && failedChat?.sid === sid && !busy() && !loadingSession() && !creatingSession() &&
+          !opts.profileButtonsOwnedLoad && !opts.externalRefreshReason) {
+        const mounted = currentSession();
+        // A healthy mounted chat is normally a no-op on reselect. In recovery
+        // only, let that same native click reload the failed chat.
+        if (mounted?.session_id === sid && ownsSession(mounted, activeProfile())) {
+          if (draftOwner !== null && draftOwner !== sid && typeof _restoreComposerDraft === 'function') {
+            // Same-SID force loads preserve active input. This input belongs to
+            // another, already-saved chat, not to the session being retried.
+            _restoreComposerDraft(null, sid);
+          }
+          opts.force = true;
+        }
       }
-      if (event.loaded) syncComposerSafety();
+      if (event.loaded && ownedLoad && opts.profileButtonsOwnedLoad === ownedLoad) ownedLoad.opened = session;
+      if (event.loaded && !opts.profileButtonsOwnedLoad && (!opts.force || opts.skipProfileResolve) && !opts.externalRefreshReason) {
+        rememberCurrentSession(session, !opts.preserveActiveInput);
+      }
+      if (event.loaded) {
+        if (session === currentSession() && ownsSession(session, activeProfile())) {
+          draftOwner = pending ? sid : null;
+          failedChat = null;
+          if (!pending) clearSwitchToast();
+        }
+        syncComposerSafety();
+      }
     });
 
     function chooseExistingSession(sessions, name, saved) {
@@ -1127,16 +1194,29 @@
       // The sidebar may be showing the CLI tab, or its refresh may have failed.
       const payload = await api('/api/sessions?sidebar_source=webui&exclude_hidden=1', sessionListOptions);
       if (payload?.active_profile !== name || payload.all_profiles !== false || !Array.isArray(payload.sessions)) {
-        throw new Error(text('chatsError'));
+        throw NAVIGATION_FAILED;
       }
       return payload.sessions;
+    }
+
+    async function confirmedMissing(sid) {
+      // Native loadSession may handle an HTTP error and resolve without
+      // returning a status. Only a scoped metadata read can confirm absence;
+      // neither an incomplete roster nor a message-load failure proves it.
+      try {
+        await api(`/api/session?session_id=${encodeURIComponent(sid)}&messages=0&resolve_model=0`,
+          {timeoutMs: 2500, timeoutToast: false, redirect401: false, retries: 0});
+      } catch (error) {
+        return error?.status === 404;
+      }
+      return false;
     }
 
     function switchForExistingChat(name) {
       // Same native branch as opening a row in the All profiles sidebar.
       // WebUI captures this intent synchronously, before its first await.
       if (typeof _profileSwitchOpeningExistingSession !== 'boolean') {
-        throw new Error(text('crossProfileUnavailable'));
+        throw NAVIGATION_FAILED;
       }
       const previous = _profileSwitchOpeningExistingSession;
       _profileSwitchOpeningExistingSession = true;
@@ -1171,27 +1251,70 @@
       const sourceSid = source?.session_id;
       let expectedLoad = loadGeneration();
       let expectedSwitch = switchGeneration();
+      let lastMounted = source;
       const replaced = () => loadGeneration() !== expectedLoad || switchGeneration() !== expectedSwitch ||
         creatingSession() || loadingSession() || nativeBusy();
       const atSource = () => currentSession()?.session_id === sourceSid;
+      const atOwnedSession = () => currentSession() === lastMounted;
       const abandoned = () => setText(status);
-      const openTarget = async target => {
+      const changeProfile = async profile => {
+        const request = switchForExistingChat(profile);
+        expectedSwitch = nextGeneration(expectedSwitch);
+        const changed = await request;
+        if (creatingSession() && switchGeneration() === expectedSwitch) {
+          // A native New Chat may still be waiting for its own server response.
+          try { await _newSessionInFlight; } catch (_) { /* No newer chat to preserve. */ }
+        }
+        if (changed === true && switchGeneration() === expectedSwitch && !nativeBusy() &&
+            loadGeneration() !== expectedLoad && !loadingSession() && !atOwnedSession()) {
+          const newer = currentSession();
+          if (newer?.session_id && validName(sessionProfile(newer)) && !ownsSession(newer, activeProfile())) {
+            // The late response also set the browser's profile cookie. Restore
+            // the newer chat's profile through the native switch, not by
+            // relabeling the UI or loading the stale source conversation.
+            const repair = switchForExistingChat(sessionProfile(newer));
+            expectedSwitch = nextGeneration(expectedSwitch);
+            await repair;
+          }
+        }
+        return changed;
+      };
+      const loadOwned = async (sid, profile, force = false) => {
+        if (replaced() || !atOwnedSession() || activeProfile() !== profile) return null;
+        const previous = lastMounted;
+        const receipt = ownedLoad = {opened: null};
         try {
-          const opening = loadSession(target.session_id, {skipProfileResolve: true, skipLineageResolve: true});
-          // Only adopt our own synchronous generation bump, not a later load.
+          // Keep the host's session loader, but drive at most one continuation
+          // ourselves. The host's nested retry skips its preload hook, so an
+          // unexplained generation bump cannot safely be adopted after await.
+          const opening = loadSession(sid, {force, skipProfileResolve: true,
+            skipLineageResolve: true, skipContinuationResolve: true, profileButtonsOwnedLoad: receipt});
           if (loadGeneration() === nextGeneration(expectedLoad)) expectedLoad = nextGeneration(expectedLoad);
           await opening;
         } catch (_) { /* Some WebUI versions return instead of throwing on HTTP errors. */ }
-        if (replaced() || activeProfile() !== name || (!atSource() && currentSession()?.session_id !== target.session_id)) return null;
-        return currentSession()?.session_id === target.session_id && ownsSession(currentSession(), name);
+        finally { ownedLoad = null; }
+        if (replaced() || activeProfile() !== profile) return null;
+        const session = currentSession();
+        if (session !== previous && session?.session_id !== sid) return null;
+        lastMounted = session;
+        const opened = receipt.opened === session || (!tracksSessionOpen && (!force || session !== previous));
+        return opened && session?.session_id === sid && ownsSession(session, profile);
+      };
+      const openTarget = async target => {
+        const sid = target.session_id;
+        const opened = await loadOwned(sid, name);
+        if (!opened) return opened;
+        const continuation = lastMounted.continuation_session_id;
+        return validSessionId(continuation) && continuation !== sid
+          ? await loadOwned(continuation, name, true) : true;
       };
       pending = name;
-      transitionSource = sourceSid || '';
+      clearSwitchToast();
       setText(status, 'switching', name);
       sync();
       try {
         if (typeof closeProfileDropdown === 'function') closeProfileDropdown();
-        const saved = recentSessionInTab.get(name) ?? storage?.get(sessionStorageKey(name), null);
+        const saved = savedSession(name);
         const hasSaved = validSessionId(saved);
         let rows;
         let target = null;
@@ -1199,87 +1322,211 @@
           const payload = await api('/api/sessions?all_profiles=1&sidebar_source=webui&exclude_hidden=1', sessionListOptions);
           if (replaced() || !atSource() || activeProfile() !== from) return abandoned();
           if (payload?.all_profiles !== true || !Array.isArray(payload.sessions)) {
-            throw new Error(text('chatsError'));
+            throw NAVIGATION_FAILED;
           }
           rows = payload.sessions;
           target = chooseExistingSession(rows, name, null);
         }
         rememberCurrentSession(source);
-        if (typeof loadSession !== 'function') throw new Error(text('openChatUnavailable'));
+        if (typeof loadSession !== 'function') throw NAVIGATION_FAILED;
+        if (draftOwner === null) draftOwner = sourceSid || '';
         await saveDepartingDraft(source, from);
         if (replaced() || !atSource() || activeProfile() !== from) return abandoned();
         const before = sidebarRows();
-        const switching = switchForExistingChat(name);
-        expectedSwitch = nextGeneration(expectedSwitch);
-        const ok = await switching;
+        const ok = await changeProfile(name);
         if (replaced() || !atSource()) return abandoned();
-        if (ok !== true || activeProfile() !== name) throw new Error(text('switchError'));
+        if (ok !== true || activeProfile() !== name) throw NAVIGATION_FAILED;
         syncComposerSafety();
 
         const forgetSaved = () => {
-          recentSessionInTab.delete(name);
+          if (recentSessionInTab.get(name) === saved) recentSessionInTab.delete(name);
           const key = sessionStorageKey(name);
           if (storage?.get(key, null) === saved) storage.remove(key);
+          forgetFallback(name);
         };
+        const assessSaved = async () => {
+          const missing = await confirmedMissing(saved);
+          if (replaced() || !atOwnedSession() || activeProfile() !== name) return null;
+          if (missing && savedSession(name) === saved) forgetSaved();
+          return !missing;
+        };
+        let keepSaved = false;
         if (hasSaved) {
           rows = await sessionsAfterSwitch(name, before);
           if (replaced() || !atSource() || activeProfile() !== name) return abandoned();
           target = chooseExistingSession(rows, name, saved);
-          if (target?.session_id !== saved) forgetSaved();
+          if (target?.session_id !== saved) {
+            keepSaved = await assessSaved();
+            if (keepSaved === null) return abandoned();
+          }
         }
         if (target) {
           let opened = await openTarget(target);
-          if (opened === null) return abandoned();
-          if (!opened && target.session_id === saved) {
-            forgetSaved();
+          if (opened === false && target.session_id === saved) {
+            keepSaved = await assessSaved();
+            if (keepSaved === null) return abandoned();
             target = chooseExistingSession(rows.filter(row => row?.session_id !== saved), name, null);
             if (target) opened = await openTarget(target);
           }
           if (opened === null) return abandoned();
-          if (opened) {
-            rememberCurrentSession(currentSession());
-          } else if (target) {
-            throw new Error(text('openChatError'));
-          }
+          if (!opened) throw NAVIGATION_FAILED;
+          if (keepSaved) rememberFallback(name, saved, currentSession().session_id);
+          else rememberCurrentSession(currentSession());
         }
         if (!target && !ownsSession(currentSession(), name)) {
           // Only a successful list may establish that no usable chat exists.
-          if (typeof newSession !== 'function') throw new Error(text('newChatUnavailable'));
+          if (typeof newSession !== 'function') throw NAVIGATION_FAILED;
           const workspaceVisible = typeof _workspacePanelMode !== 'undefined' && _workspacePanelMode !== 'closed';
           await newSession(false, {awaitWorkspaceLoad: workspaceVisible, worktree: false});
           if (!atSource() && ownsSession(currentSession(), name) && loadGeneration() === nextGeneration(expectedLoad)) {
             expectedLoad = nextGeneration(expectedLoad);
           }
           if (replaced() || activeProfile() !== name) return abandoned();
-          if (!ownsSession(currentSession(), name)) throw new Error(text('openProfileError'));
+          if (!ownsSession(currentSession(), name)) throw NAVIGATION_FAILED;
+          adoptEmptyChat(currentSession());
+          if (keepSaved) rememberFallback(name, saved, currentSession().session_id);
         }
         setText(status, 'active', activeProfile());
       } catch (_) {
-        if (replaced() || !atSource()) return abandoned();
+        if (replaced() || !atOwnedSession()) return abandoned();
         if (activeProfile() === name) {
           // Failed load/create can leave the old session mounted with its
           // transcript cleared. Restore both the profile and that exact chat.
+          let restoredChat = false;
+          const toast = document.getElementById('toast');
+          const priorToast = toast?.firstChild;
           try {
-            const reverting = switchForExistingChat(from);
-            expectedSwitch = nextGeneration(expectedSwitch);
-            const restored = await reverting;
-            if (replaced() || !atSource()) return abandoned();
+            const restored = await changeProfile(from);
+            if (replaced() || !atOwnedSession()) return abandoned();
+            // Suppress only the host's duplicate toast for this failed
+            // rollback. Do not dismiss an unrelated, newer notification.
+            if (restored === false && toast?.firstChild !== priorToast &&
+                typeof t === 'function' && toast?.dataset.toastMessage?.startsWith(t('switch_failed')) &&
+                typeof dismissToast === 'function') dismissToast(toast);
             if (restored === true && activeProfile() === from && sourceSid) {
-              const reload = loadSession(sourceSid, {force: true, skipProfileResolve: true, skipLineageResolve: true});
-              expectedLoad = nextGeneration(expectedLoad);
-              await reload;
+              restoredChat = await loadOwned(sourceSid, from, true);
+              if (restoredChat === null) return abandoned();
+            } else if (restored === true && activeProfile() === from && !sourceSid) {
+              restoredChat = true;
             }
           } catch (_) { /* Report the actual profile, never a claimed rollback. */ }
-          if (replaced() || !atSource()) return abandoned();
+          if (replaced() || !atOwnedSession()) return abandoned();
+          if (!restoredChat) failedChat = {sid: currentSession()?.session_id || '', target: name};
         }
-        setText(status, 'switchFailedFor', name, activeProfile() || from);
-        if (typeof showToast === 'function') showToast(status.textContent, 0, 'error');
+        if (failedChat) setRecoveryText(status, activeProfile() || from);
+        else {
+          setText(status, 'switchFailedFor', name, activeProfile() || from);
+          if (typeof showToast === 'function') {
+            showToast(status.textContent, 5000, 'error');
+            switchToast = document.getElementById('toast')?.firstChild;
+          }
+        }
       } finally {
+        const session = currentSession();
+        if (!failedChat && !loadingSession() && ownsSession(session, activeProfile())) {
+          // Native New Chat can retain composer text without a loaded hook.
+          // A newly created empty chat must not inherit another profile's draft.
+          if (loadGeneration() !== expectedLoad && !creatingSession() && !usableSession(session)) adoptEmptyChat(session);
+          draftOwner = null;
+        }
         syncComposerSafety();
         pending = '';
         sync();
       }
     }
+
+    const toolbarButtons = () => [...list.children, gear];
+    const toolbarKey = button => button === gear ? '' : button.dataset.profile;
+    function syncToolbar() {
+      const buttons = toolbarButtons();
+      const enabled = buttons.filter(button => !button.disabled);
+      const target = enabled.find(button => toolbarKey(button) === toolbarFocus) ||
+        enabled.find(button => button.getAttribute('aria-pressed') === 'true') || enabled[0];
+      for (const button of buttons) button.tabIndex = button === target ? 0 : -1;
+      return target;
+    }
+    const scrollRange = () => Math.max(0, list.scrollWidth - list.clientWidth);
+    const thumbWidth = () => Math.min(list.clientWidth, Math.max(24,
+      list.clientWidth * (list.clientWidth / (list.scrollWidth || 1))));
+    function updateEdges() {
+      const range = scrollRange();
+      list.classList.toggle('hpb-more-start', list.scrollLeft > 1);
+      list.classList.toggle('hpb-more-end', range - list.scrollLeft > 1);
+      scrollTrack.hidden = range <= 1 || list.clientWidth <= 24;
+      if (!scrollTrack.hidden) {
+        const width = thumbWidth();
+        scrollThumb.style.width = `${width}px`;
+        scrollThumb.style.transform = `translateX(${(list.clientWidth - width) * Math.max(0, list.scrollLeft) / range}px)`;
+      }
+    }
+    function revealButton(button) {
+      if (button === gear) return;
+      const bounds = button.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (bounds.left < box.left) list.scrollLeft -= Math.ceil(box.left - bounds.left);
+      else if (bounds.right > box.right) list.scrollLeft += Math.ceil(bounds.right - box.right);
+    }
+    nav.addEventListener('focusin', ({target}) => {
+      if (!toolbarButtons().includes(target)) return;
+      toolbarFocus = toolbarKey(target);
+      syncToolbar();
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const buttons = toolbarButtons().filter(button => !button.disabled);
+      const i = buttons.indexOf(event.target);
+      if (i < 0) return;
+      let next;
+      if (event.key === 'Home') next = buttons[0];
+      else if (event.key === 'End') next = buttons.at(-1);
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        next = buttons[(i + step + buttons.length) % buttons.length];
+      } else return;
+      event.preventDefault();
+      next.focus({preventScroll: true});
+      revealButton(next);
+    });
+    let thumbPointer = null;
+    const moveThumb = event => {
+      if (thumbPointer?.id !== event.pointerId) return;
+      const room = list.clientWidth - thumbWidth();
+      if (room > 0) {
+        const pos = event.clientX - scrollTrack.getBoundingClientRect().left - thumbPointer.offset;
+        list.scrollLeft = pos / room * scrollRange();
+      }
+    };
+    scrollTrack.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || thumbPointer) return;
+      event.preventDefault();
+      const thumb = scrollThumb.getBoundingClientRect();
+      thumbPointer = {id:event.pointerId, offset:event.target === scrollThumb ? event.clientX - thumb.left : thumb.width / 2};
+      scrollTrack.setPointerCapture(event.pointerId);
+      scrollTrack.classList.add('hpb-scroll-dragging');
+      moveThumb(event);
+    });
+    scrollTrack.addEventListener('pointermove', moveThumb);
+    scrollTrack.addEventListener('lostpointercapture', event => {
+      if (thumbPointer?.id !== event.pointerId) return;
+      thumbPointer = null;
+      scrollTrack.classList.remove('hpb-scroll-dragging');
+    });
+    list.addEventListener('wheel', event => {
+      // Keep native horizontal gestures and zoom; let vertical scrolling
+      // continue normally once the row reaches an edge in that direction.
+      if (!mouse.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey ||
+          event.altKey || event.metaKey || event.deltaX || !event.deltaY || !scrollRange()) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+      const before = list.scrollLeft;
+      list.scrollLeft += event.deltaY * unit;
+      if (list.scrollLeft !== before) event.preventDefault();
+    }, {passive: false});
+    list.addEventListener('scroll', updateEdges, {passive: true});
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+      const focused = document.activeElement;
+      if (focused?.parentElement === list) revealButton(focused);
+      updateEdges();
+    }).observe(list);
 
     function sync() {
       syncComposerSafety();
@@ -1289,6 +1536,7 @@
       const profiles = orderedProfiles(availableProfiles()).filter(p => selected === null || selected.has(p.name));
       nav.hidden = data.single_profile_mode === true;
       const key = JSON.stringify(profiles.map(p => p.name));
+      const restoreFocus = key !== renderedKey && list.contains(document.activeElement);
       if (drag && (key !== renderedKey || nav.hidden || busy())) finishDrag();
       if (key !== renderedKey) {
         renderedKey = key;
@@ -1315,17 +1563,18 @@
         button.disabled = switching || typeof switchToProfile !== 'function';
         button.classList.toggle('hpb-pending', button.dataset.profile === pending);
       }
+      const tabStop = syncToolbar();
+      if (restoreFocus && tabStop && document.activeElement === document.body && nav.getClientRects().length) {
+        tabStop.focus({preventScroll:true});
+        revealButton(tabStop);
+      }
       // Only scroll this row; never scroll the conversation or the page.
       if (active !== lastActive && !nav.hidden && nav.getClientRects().length) {
         lastActive = active;
         const selected = [...list.children].find(b => b.dataset.profile === active);
-        if (selected) {
-          const r = selected.getBoundingClientRect();
-          const box = list.getBoundingClientRect();
-          if (r.left < box.left) list.scrollLeft -= box.left - r.left;
-          else if (r.right > box.right) list.scrollLeft += r.right - box.right;
-        }
+        if (selected && !list.contains(document.activeElement)) revealButton(selected);
       }
+      updateEdges();
     }
 
     function pruneProfileStorage(profiles) {
@@ -1333,11 +1582,16 @@
       for (const name of recentSessionInTab.keys()) {
         if (!names.has(name)) recentSessionInTab.delete(name);
       }
+      for (const name of fallbackInTab.keys()) {
+        if (!names.has(name)) fallbackInTab.delete(name);
+      }
       if (!storage) return;
       const prefix = sessionStorageKey('');
+      const fallbackPrefix = fallbackKey('');
       const values = storage.getAll?.() || {};
       for (const key of Object.keys(values)) {
         if (key.startsWith(prefix) && !names.has(key.slice(prefix.length))) storage.remove(key);
+        if (key.startsWith(fallbackPrefix) && !names.has(key.slice(fallbackPrefix.length))) storage.remove(key);
       }
       for (const key of ['profileOrder', 'selectedProfiles']) {
         const previous = values[key];
@@ -1350,6 +1604,12 @@
       }
     }
 
+    function editableProfileList(result) {
+      return result?.single_profile_mode === false && Array.isArray(result.profiles) && result.profiles.length > 0 &&
+        result.profiles.every(profile => validName(profile?.name)) &&
+        new Set(result.profiles.map(profile => profile.name)).size === result.profiles.length;
+    }
+
     async function refresh(force = false) {
       if (loading || (!force && Date.now() - lastFetch < 60000)) return loading;
       loading = (async () => {
@@ -1360,10 +1620,9 @@
           if (!result || !Array.isArray(result.profiles)) return;
           data = result;
           lastFetch = Date.now();
-          if (result.profiles.length && result.profiles.every(profile => validName(profile?.name))) {
-            pruneProfileStorage(result.profiles);
-          }
+          if (editableProfileList(result)) pruneProfileStorage(result.profiles);
           sync();
+          return result;
         } catch (_) {
           // Do not invent profile names or fall back to unauthenticated requests.
           setText(status, 'refreshError');
@@ -1381,6 +1640,10 @@
     for (const id of ['profileChip', 'titlebarProfileBtn']) {
       const element = document.getElementById(id);
       if (element) observer.observe(element, {attributes: true, attributeFilter: ['class', 'disabled']});
+    }
+    for (const id of ['btnNewChat', 'btnTitlebarNewChat']) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element, {attributes: true, attributeFilter: ['aria-busy']});
     }
 
 

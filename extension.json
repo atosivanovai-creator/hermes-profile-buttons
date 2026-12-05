@@ -2,7 +2,7 @@
   "id": "profile-buttons",
   "name": "Profile Buttons",
   "description": "Switch profiles and resume the last chat with one click. Supports all Hermes WebUI languages.",
-  "version": "1.5.4",
+  "version": "1.5.9",
   "author": "Local",
   "assets": {
     "scripts": [
@@ -25,10 +25,14 @@
     "webui_api": {
       "read": [
         "/api/profiles",
-        "/api/sessions"
+        "sessions",
+        "session"
       ],
       "write": [
-        "/api/profile/switch"
+        "/api/profile/switch",
+        "/api/session/draft",
+        "/api/session/new",
+        "/api/profile/create"
       ]
     },
     "webui_navigation": true,

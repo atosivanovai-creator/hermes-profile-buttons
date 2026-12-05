@@ -5,6 +5,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const {url, scratch} = JSON.parse(fs.readFileSync(process.argv[2]));
 assert.equal(new URL(url).hostname, '127.0.0.1');
 const sid = 'main_recent';
+const streamId = 'qa-fixture-stream';
+const prompt = 'QA only: background stream fixture.';
 const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
   const timer = setTimeout(() => reject(Error(msg)), 11000); timer.unref();
 })]);
@@ -39,7 +41,7 @@ const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
     await page.route('**/api/chat/start', r => {
       assert.equal(r.request().postDataJSON().session_id, sid);
       active = true;
-      return r.fulfill({json: {stream_id: 'qa-fixture-stream'}});
+      return r.fulfill({json: {stream_id: streamId}});
     });
     await page.route('**/api/chat/stream/status?*', r => r.fulfill({json: {active: true}}));
     // Keep the mock chat-start and the server's sidebar view consistent.
@@ -48,7 +50,19 @@ const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
       const data = await response.json();
       const source = data.sessions?.find(s => s.session_id === sid);
       if (active && source) Object.assign(source, {
-        active_stream_id: 'qa-fixture-stream', is_streaming: true, has_pending_user_message: true,
+        active_stream_id: streamId, is_streaming: true, has_pending_user_message: true,
+      });
+      await r.fulfill({response, json: data});
+    });
+    // On revisiting the source, core reattaches from the server session, not
+    // from a sidebar row. Simulate the same running turn in that API too.
+    await page.route(u => u.pathname === '/api/session' && u.searchParams.get('session_id') === sid, async r => {
+      if (!active) return r.continue();
+      const response = await r.fetch();
+      const data = await response.json();
+      if (data.session) Object.assign(data.session, {
+        active_stream_id: streamId, is_streaming: true, pending_user_message: prompt,
+        has_pending_user_message: true,
       });
       await r.fulfill({response, json: data});
     });
@@ -60,7 +74,7 @@ const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
     await page.waitForFunction(sid => S.session?.session_id === sid && S._bootReady, sid);
     const row = page.locator(`.session-open-control[data-sid="${sid}"]`);
     await row.waitFor();
-    await page.locator('#msg').fill('QA only: background stream fixture.');
+    await page.locator('#msg').fill(prompt);
     await page.evaluate(() => { void send(); });
     await page.waitForFunction(() => S.busy && S.activeStreamId === 'qa-fixture-stream' && qaStreams.some(s => s.readyState === 1));
     await page.evaluate(() => qaStreams.find(s => s.readyState === 1).emit('token', {text: 'QA simulated streaming response…'}));
@@ -85,15 +99,22 @@ const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
 
     const allProfiles = page.getByText(/Show \d+ from other profiles/);
     await allProfiles.click();
-    await page.waitForFunction(() => _showAllProfiles);
+    // The toggle updates its flag before the native sidebar refresh commits.
+    await page.getByText('Show active profile only', {exact:true}).waitFor();
     await row.waitFor();
-    assert.equal(await page.evaluate(sid => _allSessions.find(s => s.session_id === sid)?.active_stream_id, sid), 'qa-fixture-stream');
+    assert.equal(await page.evaluate(sid => _allSessions.find(s => s.session_id === sid)?.is_streaming, sid), true);
     const ancestor = row.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," session-item ")][1]');
     assert.ok(await ancestor.isVisible());
     if (process.env.HPB_SCREENSHOT_DIR) await page.screenshot({path: `${process.env.HPB_SCREENSHOT_DIR}/streaming-other-profile.png`});
+    await row.click();
+    await page.waitForFunction(({sid, streamId}) => S.activeProfile === 'default' && S.session?.session_id === sid &&
+      S.busy && S.activeStreamId === streamId && LIVE_STREAMS[sid]?.streamId === streamId &&
+      LIVE_STREAMS[sid].source.readyState === EventSource.OPEN, {sid, streamId});
+    // Let in-flight sidebar routes drain before closing their request context.
+    await page.unrouteAll({behavior: 'wait'});
     assert.deepEqual(stopped, []);
     assert.equal(JSON.parse(fs.readFileSync(`${scratch}/state/sessions/${sid}.json`)).profile, 'default');
     assert.deepEqual(errors, []);
-    console.log('PASS streaming source remains in flight, is not cancelled or retagged, and remains accessible through the native sidebar');
+    console.log('PASS streaming source is not cancelled or retagged and reopens the same live stream from the native sidebar');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

@@ -10,6 +10,7 @@ assert.equal(new URL(url).hostname, '127.0.0.1');
     const page = await browser.newPage({viewport:{width:1440,height:900},locale:'en-US',reducedMotion:'reduce'});
     await page.route(u => new URL(u).origin !== new URL(url).origin, r => r.abort());
     const observed = [];
+    let isolated = false;
     await page.route(u => u.pathname === '/api/profiles', async r => {
       observed.push(r.request().method());
       const response = await r.fetch();
@@ -18,6 +19,10 @@ assert.equal(new URL(url).hostname, '127.0.0.1');
       const hide = data.profiles.find(p => p.name==='delta');
       assert.ok(hide);
       hide.visible = false;
+      if (isolated) {
+        data.single_profile_mode = true;
+        data.profiles = data.profiles.filter(profile => profile.name === 'default');
+      }
       await r.fulfill({response,json:data});
     });
     await page.goto(new URL('session/main_recent',url).href);
@@ -107,5 +112,25 @@ assert.equal(new URL(url).hostname, '127.0.0.1');
         await dialog.screenshot({path:`${process.env.HPB_SCREENSHOT_DIR}/contrast-${skin}-${mode}.png`,animations:'disabled'});
       }
     }
+    const corrections = dialog.locator('input[data-profile="alpha"]');
+    await corrections.check();
+    await alert.waitFor({state:'hidden',timeout:2000});
+    assert.equal(await create.evaluate(el => getComputedStyle(el).textDecorationLine.includes('underline')), true,
+      'New profile must read visually as an action without the host defining --link');
+    await corrections.focus();
+    await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => {
+      const el = document.activeElement;
+      const style = getComputedStyle(el);
+      return {move: !!el.dataset.move, visible: el.matches(':focus-visible'), outline: style.outlineStyle, offset: parseFloat(style.outlineOffset)};
+    });
+    assert.deepEqual(ring, {move:true,visible:true,outline:'solid',offset:-2}, 'Arrow focus ring must be drawn inside the control, not clipped by the list');
+    isolated = true;
+    await dialog.locator('[data-action=cancel]').click();
+    await page.locator('.hpb-configure').click();
+    await page.locator('#hermes-profile-buttons').waitFor({state:'hidden',timeout:2000});
+    assert.deepEqual(await page.evaluate(() => hermesExt.storage.forExtension('profile-buttons').getAll()), state,
+      'An isolated profile response must not prune hidden preferences from the full list');
+    console.log('PASS isolated profile responses preserve selected/order/last-chat storage');
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err); process.exitCode=1;});

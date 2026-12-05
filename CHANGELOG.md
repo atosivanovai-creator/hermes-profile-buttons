@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.5.9
+
+- Keep the remembered chat through temporary load failures and browser reloads; replace it if the server confirms the chat no longer exists.
+- Explain both failures when a switch and its rollback fail, without a duplicate error toast. If rollback succeeds, show a short error toast instead.
+- Let the mouse wheel scroll an overflowing profile row sideways without intercepting scrolling at its edges, horizontal gestures, or browser zoom.
+
+## 1.5.8
+
+- Keep drafts with the chat that owns them, including when a chat's metadata loads but its transcript fails.
+- Keep the composer locked until recovery settles. Preserve a newer native New Chat if a delayed profile switch completes after it.
+- Restore mouse scrolling with a hover-only thumb, and keep the focused profile button visible when the toolbar narrows.
+
+## 1.5.7
+
+- Restore the previous chat if the destination profile’s only saved chat cannot load.
+- Keep the chat input and profile row steady while switching, without a permanent scrollbar strip.
+
+## 1.5.6
+
+- Keep profile preferences intact in single-profile mode or when the profile list cannot be loaded.
+- Retry a failed chat from the sidebar and keep keyboard focus when another tab reorders the toolbar.
+
+## 1.5.5
+
+- Recover from failed chat continuations and show how to proceed when recovery fails.
+- Keep the handoff hint clear, preserve preferences in single-profile mode, and improve pen, touch and keyboard controls.
+
 ## 1.5.4
 
 - Remove unused translations and styles. No behavior changes from 1.5.3.

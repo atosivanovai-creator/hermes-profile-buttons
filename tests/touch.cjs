@@ -119,6 +119,18 @@ const settled = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.waitForFunction(() => !document.querySelector('#hermes-profile-buttons.hpb-reordering'));
       console.log(`PASS ${label}: stationary hold, outside drop and touchcancel do not reorder or switch profiles`);
 
+      if (label === 'tablet portrait') {
+        await page.evaluate(() => document.addEventListener('pointerdown', event => {window.qaPen = event.pointerType;}, {capture:true,once:true}));
+        const {x,y} = await point(pill('alpha'));
+        const pen = (type,buttons) => cdp.send('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1,pointerType:'pen'});
+        await pen('mousePressed',1);
+        await pen('mouseReleased',0);
+        assert.equal(await page.evaluate(() => window.qaPen), 'pen', 'test must deliver an actual browser pen pointer event');
+        await page.waitForFunction(() => S.activeProfile === 'alpha' && S.session?.session_id === 'alpha_recent', null, {timeout:3000});
+        assert.equal(switches.length,3,'A pen tap after cancelled touch drag must not be swallowed');
+        console.log('PASS a pen tap after cancelled touch drag switches profiles');
+      }
+
       if (label === 'phone portrait') {
         const box = await list.boundingBox();
         const start = {id:1,x:Math.floor(box.x+box.width*.76),y:Math.floor(box.y+box.height/2)};

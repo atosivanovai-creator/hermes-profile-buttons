@@ -9,7 +9,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SUITES = ('recovery', 'streaming', 'locale', 'layout', 'touch', 'contrast')
+SUITES = ('recovery', 'streaming', 'locale', 'layout', 'touch', 'contrast',
+          'single-profile-configure', 'retry-same-chat', 'focus-reorder', 'only-saved-chat',
+          'switch-layout', 'classic-scrollbars', 'review-navigation', 'review-polish')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('webui', type=Path)
 parser.add_argument('--extension', type=Path, default=HERE.parent)
@@ -34,7 +36,7 @@ for name in args.only:
                 time.sleep(.2)
             target = json.loads(descriptor.read_text())['url'] if name == 'locale' else str(descriptor)
             print(f'=== {name} ===', flush=True)
-            subprocess.run(['node', str(HERE / f'{name}.cjs'), target], check=True, timeout=110)
+            subprocess.run(['node', str(HERE / f'{name}.cjs'), target, str(args.extension.resolve())], check=True, timeout=110)
         finally:
             if server.poll() is None:
                 server.send_signal(signal.SIGINT)

@@ -36,11 +36,20 @@ async function open(browser, options) {
 
 async function flyouts(page, label, pending) {
   const nav = page.locator(bar);
+  // Reload can restore the toolbar before hydration/initial approval polling
+  // settles. Don't race the fixture prompt against that earlier empty tick.
+  await page.waitForFunction(() => S._bootReady && S.session?.session_id === 'main_recent' && !_loadingSessionId &&
+    (typeof _approvalFallbackPollInFlight === 'undefined' || !_approvalFallbackPollInFlight));
   const normal = await page.locator('#composerBox').boundingBox();
   const assertFlyout = async (control, name) => {
     const item = page.locator(control);
     await item.waitFor();
-    await nav.waitFor({state: 'hidden'});
+    await nav.waitFor({state: 'hidden'}).catch(async error => {
+      const state=await page.evaluate(selector=>({sid:S.session?.session_id,
+        card:document.querySelector(selector)?.closest('.approval-card,.clarify-card,.composer-terminal-panel')?.className,
+        flyouts:[...document.querySelectorAll('#composerWrap .composer-flyout > *')].map(e=>e.className)}), control);
+      throw new Error(`${label}/${name}: profile row still visible ${JSON.stringify(state)}`, {cause:error});
+    });
     // Hit testing detects panels that are present in the DOM but covered by another surface.
     await page.waitForFunction(selector => {
       const el = document.querySelector(selector);
@@ -89,7 +98,29 @@ async function flyouts(page, label, pending) {
   await page.locator('#btnTerminalDockClose').click();
   await nav.waitFor();
 
-  await page.evaluate(() => _updateQueuePill(S.session.session_id, 2));
+  await shot(page, `${label}-handoff-row-before`);
+  await page.evaluate(() => _showHandoffHint(S.session.session_id, 3));
+  const handoff = page.locator('#handoffHintBar');
+  await handoff.waitFor();
+  await nav.waitFor({state: 'hidden', timeout: 2500}).catch(error => {
+    throw new Error(`${label}: visible handoff must give its space priority over the profile row`, {cause: error});
+  });
+  const dismiss = handoff.getByRole('button', {name: 'Close'});
+  await dismiss.click({trial: true});
+  await shot(page, `${label}-handoff`);
+  await dismiss.click();
+  await handoff.waitFor({state: 'hidden'});
+  await nav.waitFor();
+
+  await page.evaluate(() => {
+    const sid = S.session.session_id;
+    const queue = _getSessionQueue(sid, true);
+    queue.push({text:'First queued test message', files:[], _queued_at:101},
+      {text:'Second queued test message', files:[], _queued_at:102});
+    updateQueueBadge(sid);
+  });
+  const queueControl = '#queueCard [aria-label="Hide queue panel"]';
+  await page.locator(queueControl).click();
   const pill = page.locator('#queuePill');
   await pill.waitFor();
   await nav.waitFor();
@@ -107,8 +138,9 @@ async function flyouts(page, label, pending) {
   assert.ok(Math.abs(box.y - pillBox.y - pillBox.height - nativeGap) < 1, 'Extension changed the native gap between queue pill and composer');
   await shot(page, `${label}-queue`);
   await pill.click();
-  await nav.waitFor({state: 'hidden'});
-  await page.evaluate(() => _clearQueueCardDisplay(S.session.session_id));
+  assert.equal(await page.locator('#queueCard .queue-card-row').count(), 2);
+  await assertFlyout(queueControl, 'queue-expanded');
+  await page.locator('#queueCard [aria-label="Clear all queued messages"]').click();
   await nav.waitFor();
 }
 
@@ -127,6 +159,19 @@ async function flyouts(page, label, pending) {
       const defaults = page.locator(`${buttons}[data-profile="default"]`);
       const initialLong = page.locator(`${buttons}[data-profile="${long}"]`);
       assert.equal(await defaults.getAttribute('aria-pressed'), 'true');
+      assert.equal(await nav.locator('button').evaluateAll(nodes => nodes.filter(button => button.tabIndex === 0 && !button.disabled).length), 1,
+        'The toolbar must contribute exactly one keyboard tab stop');
+      assert.equal(await gear.locator('svg[aria-hidden=true]').count(), 1);
+      if (label === 'desktop') {
+        await defaults.focus();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await page.evaluate(() => document.activeElement?.dataset.profile), initial[1]);
+        assert.equal(await defaults.getAttribute('aria-pressed'), 'true');
+        await page.keyboard.press('End');
+        assert.equal(await gear.evaluate(el => document.activeElement === el), true);
+        await page.keyboard.press('Home');
+        assert.equal(await defaults.evaluate(el => document.activeElement === el), true);
+      }
       assert.equal(await initialLong.getAttribute('title'), `Switch to profile ${long}${touch ? '' : '. Drag to reorder'}`);
       const metrics = await page.evaluate(() => {
         const box = id => document.getElementById(id).getBoundingClientRect();
@@ -145,6 +190,19 @@ async function flyouts(page, label, pending) {
       });
       assert.ok(metrics.widthDiff < 1 && metrics.leftDiff < 1 && metrics.clipped && metrics.widthWithRow <= metrics.widthWithoutRow, JSON.stringify(metrics));
       if (touch) assert.ok(metrics.coarse && [metrics.pressedHeight, metrics.pressedWidth, metrics.gearHeight, metrics.gearWidth].every(px => px >= 44), JSON.stringify(metrics));
+      if (label === 'mobile') {
+        const viewport = nav.locator('.hpb-list');
+        const rowHeight = (await nav.boundingBox()).height;
+        await viewport.evaluate(el => {el.scrollLeft = 0;});
+        await page.waitForFunction(() => document.querySelector('.hpb-list').matches('.hpb-more-end:not(.hpb-more-start)'));
+        await viewport.evaluate(el => {el.scrollLeft = el.scrollWidth;});
+        await page.waitForFunction(() => document.querySelector('.hpb-list').matches('.hpb-more-start:not(.hpb-more-end)'));
+        assert.equal((await nav.boundingBox()).height, rowHeight);
+        await viewport.evaluate(el => {el.scrollLeft = 0;});
+        await page.evaluate(() => _applyTheme('light'));
+        await shot(page, 'mobile-light-theme');
+        await page.evaluate(() => _applyTheme('dark'));
+      }
       // Put the long name and the active profile in the same viewport for evidence.
       const longFirst = [initial[0], long, ...initial.slice(1).filter(name => name !== long)];
       await page.evaluate(order => {

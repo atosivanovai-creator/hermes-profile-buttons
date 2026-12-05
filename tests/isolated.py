@@ -41,10 +41,10 @@ with tempfile.TemporaryDirectory(prefix='hpb-qa-') as tmp:
         messages = [] if flags.get('empty') else [
             {'role': 'user', 'content': f'Isolated test: {sid}', 'timestamp': now - age},
         ]
-        row = dict(session_id=sid, title=sid, profile=owner, workspace=str(workspace),
-                   model='fixture-model', model_provider='openai', created_at=now - age,
-                   updated_at=now - age, last_message_at=now - age, message_count=len(messages),
-                   messages=messages, tool_calls=[])
+        row = {'session_id': sid, 'title': sid, 'profile': owner, 'workspace': str(workspace),
+               'model': 'fixture-model', 'model_provider': 'openai', 'created_at': now - age,
+               'updated_at': now - age, 'last_message_at': now - age, 'message_count': len(messages),
+               'messages': messages, 'tool_calls': []}
         row.update({key: value for key, value in flags.items() if key != 'empty'})
         (state / 'sessions' / f'{sid}.json').write_text(json.dumps(row))
     stage = scratch / 'extension'

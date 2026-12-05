@@ -1,9 +1,9 @@
 """Validate and optionally build the release ZIP using only the standard library."""
 import argparse
-from hashlib import sha256
 import json
+from hashlib import sha256
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = 'profile-buttons'
