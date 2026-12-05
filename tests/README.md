@@ -18,7 +18,8 @@ HPB_BROWSER=firefox python3 tests/run_browser.py /path/to/hermes-webui \
   --agent /path/to/hermes-agent --python /path/to/webui-env/bin/python \
   --only recovery streaming locale layout contrast single-profile-configure \
     retry-same-chat focus-reorder only-saved-chat switch-layout \
-    review-navigation review-polish superseded-load review-followup labels
+    review-navigation review-polish superseded-load review-followup labels \
+    hung-handoff final-polish
 ```
 
 Firefox retains viewport, DPR and `hasTouch` settings, but cannot use Playwright's `isMobile` option. Its narrow/touch checks are not a physical mobile-browser or native-keyboard claim. The `touch` suite remains a Chromium-specific CDP test. The `classic-scrollbars` control also uses Chromium's explicit non-overlay mode: this headless Firefox build hides native scrollbars even on the control element, so it cannot establish that precondition. Both suites must pass in Chromium and are not counted as Firefox coverage. Clear diagnostic `HPB_*` case selectors before a full run. Each host must be the pinned checkout or a verified source export, not an unrelated directory assumed to contain Git metadata.
@@ -40,3 +41,13 @@ The `only-saved-chat` suite fails either the messages request or the continuatio
 `review-followup` checks recovery from a second failed native load, same-row recovery after a failed profile rollback, overlapping native creation and loading, stability of the hidden source pill during a switch, and visible keyboard focus on return to an overflowing row. The Node tests also check the guarded draft-restoration receipt, including a native restore that does not apply and a healthy refresh outside recovery.
 
 The gallery test is `node --test scripts/test-profile-buttons.mjs` after `npm ci` in the gallery checkout. It complements the real WebUI tests by injecting narrowly defined native return/failure conditions.
+
+## 1.5.13 review follow-up
+
+`hung-handoff` holds the obsolete owned request until the replacement is usable. It checks sidebar and native New Chat replacement, trusted typing/Enter/Send while pending, independent release, the destination highlight, and a third switch before releasing a late 503. Narrow and tablet viewports use the native menu when the sidebar is collapsed. The separate `restore` case deliberately forces core's draft-suppression seam; it is a fault-injection check of the extension's guarantee, not a claim that the core condition occurs naturally. It releases the obsolete request, then verifies that the unconfirmed draft remains hidden and inert, and that native reselect restores the correct draft.
+
+`final-polish` checks actual Shift+Tab around an overflowing toolbar, the delayed short opacity fade and immediate release, and a real five-second long wait followed by the source profile button. `HPB_HUNG_STALL_MS=30000` additionally holds the obsolete sidebar request for thirty seconds after the replacement has become usable.
+
+The superseded-load oracle now follows the replacement's readiness, not the lifetime of the obsolete request. This explicitly replaces the former expectation that the old Promise should keep a healthy replacement locked. The dim-delay assertion changes from 350 ms to 500 ms to match the review's requested timing; the geometry and input-safety assertions remain.
+
+Node coverage includes ordinary applied/suppressed restoration, hung sidebar/New Chat handoffs, obsolete cleanup during a third transition, and leaving a long wait. The simulated host now emits preload and creation receipts and respects load generations, matching the pinned core contract; actual browser cases remain the integration evidence.

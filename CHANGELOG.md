@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.13
+
+- Verify native draft restoration on every protected chat load; keep input hidden and paused if WebUI does not apply the destination draft.
+- Let a newer sidebar selection or New Chat finish without waiting for an obsolete request. Keep the pending target visible and prevent late cleanup from affecting a subsequent switch.
+- Explain waits longer than five seconds and allow the source profile button to leave a stalled load. Clarify why recovery pauses typing.
+- Remove the extra scroll-container Tab stop and use a delayed, short fade for pending feedback, respecting reduced motion.
+
 ## 1.5.12
 
 - Improved profile switching and recovery, with clear pending feedback that keeps the composer steady.

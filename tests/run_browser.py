@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SUITES = ('recovery', 'streaming', 'locale', 'layout', 'touch', 'contrast',
           'single-profile-configure', 'retry-same-chat', 'focus-reorder', 'only-saved-chat',
-          'switch-layout', 'classic-scrollbars', 'review-navigation', 'review-polish', 'superseded-load', 'review-followup', 'labels')
+          'switch-layout', 'classic-scrollbars', 'review-navigation', 'review-polish', 'superseded-load', 'review-followup', 'labels', 'hung-handoff', 'final-polish')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('webui', type=Path)
 parser.add_argument('--extension', type=Path, default=HERE.parent)

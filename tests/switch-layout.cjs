@@ -74,7 +74,7 @@ async function checkSwitch({page}, label, {theme, touch, workspace}) {
   assert.equal(after.pressed,'alpha');
   assert.equal(during.sendFilter,'grayscale(1)');
   assert.equal(during.cursor,'progress');
-  assert.equal(during.delay,'0.35s');
+  assert.equal(during.delay,'0.5s');
   assert.equal(after.opacity,1);
   assert.deepEqual(during.widths,before.widths);
   assert.deepEqual(after.widths,before.widths);

@@ -62,8 +62,9 @@ async function scenario(fail, settleFirst = false) {
       await page.locator(`[data-sid="${sid}"]`).first().click();
       await second.wait();
       if(!settleFirst){
+        const finished = !control ? page.waitForResponse(r=>matches(new URL(r.url()),'alpha_recent')) : null;
         first.release();
-        if(!control) await page.waitForFunction(()=>!document.querySelector('.hpb-button.hpb-pending'));
+        if(finished) await (await finished).finished();
       }
       await page.waitForFunction(()=>S.session?.session_id==='alpha_older' && !!_loadingSessionId);
       // Wait past the UI's intended pending-cue delay, while the transcript is held.
@@ -86,7 +87,9 @@ async function scenario(fail, settleFirst = false) {
       if(settleFirst){
         second.release();
         await page.waitForFunction(()=>!_loadingSessionId);
-        assert.equal((await snap(page)).locked,true,'older pending switch still owns the lock');
+        await page.waitForTimeout(150);
+        assert.equal((await snap(page)).locked,fail,'replacement readiness, not the obsolete Promise, owns the lock');
+        if(!fail){assert.equal((await snap(page)).text,destination);assert.equal((await snap(page)).pending,'false');}
       }
     } finally {first.release();second.release();}
     await page.waitForFunction(()=>!_loadingSessionId && !document.querySelector('.hpb-button.hpb-pending'));
