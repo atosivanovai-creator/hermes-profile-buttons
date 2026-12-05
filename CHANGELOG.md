@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.14
+
+- Let the source profile button leave a long roster request, profile-switch POST, or new-chat POST without waiting for the obsolete response.
+- Cancel only requests owned by Profile Buttons. Reconcile the browser profile and reload the source chat through native helpers before restoring input; a late response cannot resume the cancelled destination.
+- Support choosing another profile after cancellation. Keep recovery paused when the authoritative profile cannot be confirmed, with native sidebar retry still available.
+
 ## 1.5.13
 
 - Verify native draft restoration on every protected chat load; keep input hidden and paused if WebUI does not apply the destination draft.
