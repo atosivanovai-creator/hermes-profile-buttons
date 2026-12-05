@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.12
+
+- Improved profile switching and recovery, with clear pending feedback that keeps the composer steady.
+- Fixed clipped profile names and keyboard focus in Firefox-based browsers.
+
+## 1.5.11
+
+- Keep native same-chat recovery available after a subsequent failed load or a failed profile rollback. Reconfirm draft restoration before unlocking on a forced refresh while protecting input.
+- Recognize completed native chat creation when another load advances the generation, without accepting a stale creation receipt. Avoid duplicate empty-chat adoption and cancel completed handoff polling.
+- Keep an initially visible source profile button in place until its switch settles, even when that profile's normal visibility is off.
+
+## 1.5.10
+
+- Keep the composer protected when a newer native chat load takes over a profile switch. Hide drafts belonging to another session, keep recovery available after failed loads, and unlock only after a confirmed load or new chat.
+- Highlight the pending profile, keep the previous button pressed until navigation settles, and dim the locked composer after a short delay without layout movement.
+- Reserve the active indicator's width on every button and make the overflow fade clearer without clipping focused controls.
+
 ## 1.5.9
 
 - Keep the remembered chat through temporary load failures and browser reloads; replace it if the server confirms the chat no longer exists.

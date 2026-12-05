@@ -48,10 +48,14 @@ with tempfile.TemporaryDirectory(prefix='hpb-qa-') as tmp:
         row.update({key: value for key, value in flags.items() if key != 'empty'})
         (state / 'sessions' / f'{sid}.json').write_text(json.dumps(row))
     stage = scratch / 'extension'
-    for name in ('extension.json', 'manifest.json', 'assets/profile-buttons.js', 'assets/profile-buttons.css'):
-        target = stage / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.extension / name, target)
+    if os.environ.get('HPB_NATIVE_CONTROL') == '1':
+        stage.mkdir()
+        (stage / 'manifest.json').write_text('{"extensions": []}')
+    else:
+        for name in ('extension.json', 'manifest.json', 'assets/profile-buttons.js', 'assets/profile-buttons.css'):
+            target = stage / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(args.extension / name, target)
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]

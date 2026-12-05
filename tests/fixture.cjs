@@ -3,17 +3,17 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const {readFileSync} = require('node:fs');
 const {resolve} = require('node:path');
-const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const {launchBrowser, contextOptions} = require('./browser.cjs');
 const {url} = JSON.parse(readFileSync(process.argv[2]));
 const root = new URL(url);
 assert.equal(root.hostname, '127.0.0.1');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const idle = page => page.waitForFunction(() => document.getElementById('hermes-profile-buttons')?.getAttribute('aria-busy') === 'false' && !_loadingSessionId && S._bootReady);
 
-async function run(scenario, {launch = {}, device = {}} = {}) {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH, ...launch});
+async function run(scenario, {launch = {}, device = {}, nativeOnly = false} = {}) {
+  const browser = await launchBrowser(launch);
   try {
-    const context = await browser.newContext({viewport:{width:1440,height:900},locale:'en-US', reducedMotion:'reduce', ...device});
+    const context = await browser.newContext(contextOptions({viewport:{width:1440,height:900},locale:'en-US', reducedMotion:'reduce', ...device}));
     await context.route(u => u.origin !== root.origin, r => r.abort());
     const page = await context.newPage();
     page.setDefaultTimeout(7500);
@@ -29,9 +29,13 @@ async function run(scenario, {launch = {}, device = {}} = {}) {
       await page.locator('#onboardingOverlay').getByRole('button', {name:'Skip setup',exact:true}).click();
     }
     await page.locator('#onboardingOverlay').waitFor({state:'hidden'});
-    await idle(page);
+    if (nativeOnly) {
+      await page.waitForFunction(() => S._bootReady && !_loadingSessionId);
+      assert.equal(await page.locator('#hermes-profile-buttons').count(),0);
+      assert.equal(assets.size,0);
+    } else await idle(page);
     await page.locator('#msgInner').getByText('Isolated test: main_recent', {exact:true}).waitFor();
-    for (const name of ['profile-buttons.js','profile-buttons.css']) {
+    for (const name of nativeOnly ? [] : ['profile-buttons.js','profile-buttons.css']) {
       const response = assets.get(name);
       assert.equal(response?.status(), 200, name);
       const bytes = await response.body();

@@ -1,8 +1,8 @@
 # Verification
 
-The Chromium suites use a real standalone WebUI server with disposable profiles, a loopback-only fake model endpoint, and test-only data. Failure, streaming, and terminal fixtures do not use a model or execute commands. Use a host OS that can run the WebUI checkout and Chromium.
+The browser suites use a real standalone WebUI server with disposable profiles, a loopback-only fake model endpoint, and test-only data. Failure, streaming, and terminal fixtures do not use a model or execute commands. Use a host OS that can run the WebUI checkout and the selected browser.
 
-Install Playwright 1.58.2 in a separate test directory and set `PLAYWRIGHT_PATH` to its absolute `node_modules/playwright` path. Install the matching Chromium with Playwright, or point `CHROMIUM_PATH` to an existing Chromium executable. Run from the extension repository:
+Install Playwright in a separate test directory and set `PLAYWRIGHT_PATH` to its absolute `node_modules/playwright` path. Install matching Chromium and Firefox builds; point `CHROMIUM_PATH` and `FIREFOX_PATH` at their executables if they are outside Playwright's browser cache. The 1.5.12 checks use Playwright 1.65.2. Run from the extension repository:
 
 ```sh
 python3 tests/run_browser.py /path/to/hermes-webui \
@@ -10,6 +10,20 @@ python3 tests/run_browser.py /path/to/hermes-webui \
 ```
 
 Use `--extension /path/to/unpacked/profile-buttons` to test the release package rather than the checkout. Set `HPB_SCREENSHOT_DIR` to an existing directory to save evidence. The mobile keyboard check reduces the browser viewport while the composer is focused; it does not open a native phone keyboard.
+
+Chromium is the default. Set `HPB_BROWSER=firefox` for Firefox and explicitly select the supported suites:
+
+```sh
+HPB_BROWSER=firefox python3 tests/run_browser.py /path/to/hermes-webui \
+  --agent /path/to/hermes-agent --python /path/to/webui-env/bin/python \
+  --only recovery streaming locale layout contrast single-profile-configure \
+    retry-same-chat focus-reorder only-saved-chat switch-layout \
+    review-navigation review-polish superseded-load review-followup labels
+```
+
+Firefox retains viewport, DPR and `hasTouch` settings, but cannot use Playwright's `isMobile` option. Its narrow/touch checks are not a physical mobile-browser or native-keyboard claim. The `touch` suite remains a Chromium-specific CDP test. The `classic-scrollbars` control also uses Chromium's explicit non-overlay mode: this headless Firefox build hides native scrollbars even on the control element, so it cannot establish that precondition. Both suites must pass in Chromium and are not counted as Firefox coverage. Clear diagnostic `HPB_*` case selectors before a full run. Each host must be the pinned checkout or a verified source export, not an unrelated directory assumed to contain Git metadata.
+
+`labels` compares each short name's text Range to its container, preserves the long-name cap, and checks unchanged button widths and composer geometry across actual profile switches. It runs both themes at 1440/820/390 CSS px and DPR 1/2 without browser zoom or diagnostic CSS overlays. On 1.5.11 it reproduces the Firefox clipping regression.
 
 The `touch` suite injects actual Chromium touch input through DevTools Protocol (`Input.dispatchTouchEvent`), rather than invoking extension handlers or dispatching synthetic DOM events. It checks long-press reorder, ordinary tap, native swipe, edge scrolling, drop cancellation, and persistence on emulated phone and tablet viewports.
 
@@ -20,5 +34,9 @@ The `only-saved-chat` suite fails either the messages request or the continuatio
 `review-navigation` compares saved drafts on disk, delays a real rollback request across a native New Chat, and holds the source transcript while attempting keyboard input. It also checks that a new destination starts empty and can save its own draft. `classic-scrollbars` covers mouse dragging on the hover-only thumb and checks that a focused button stays in view after narrowing the viewport.
 
 `review-polish` distinguishes a transcript HTTP 500 from confirmed missing metadata, checks the remembered chat across reload and retry, verifies the short toast and the persistent recovery note, and uses the real mouse wheel over an overflowing row. It checks that edge gestures, horizontal input, and browser zoom are not intercepted.
+
+`superseded-load` holds the original and the newer native transcript requests separately. For both success and failure it checks the two completion orders, visibility of the source draft, the pending and recovery locks, persisted draft ownership, native reselect, and absence of chat-start requests. `HPB_NATIVE_CONTROL=1` runs the ordinary same-profile navigation comparison without loading the extension. `switch-layout` also verifies the delayed visual lock, the pending button and stable pressed state, and zero geometry changes across desktop, mobile, light/dark, tablet, and the open workspace pane.
+
+`review-followup` checks recovery from a second failed native load, same-row recovery after a failed profile rollback, overlapping native creation and loading, stability of the hidden source pill during a switch, and visible keyboard focus on return to an overflowing row. The Node tests also check the guarded draft-restoration receipt, including a native restore that does not apply and a healthy refresh outside recovery.
 
 The gallery test is `node --test scripts/test-profile-buttons.mjs` after `npm ci` in the gallery checkout. It complements the real WebUI tests by injecting narrowly defined native return/failure conditions.

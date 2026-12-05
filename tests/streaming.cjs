@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const {launchBrowser} = require('./browser.cjs');
 const {url, scratch} = JSON.parse(fs.readFileSync(process.argv[2]));
 assert.equal(new URL(url).hostname, '127.0.0.1');
 const sid = 'main_recent';
@@ -12,7 +12,7 @@ const timeout = (p, msg) => Promise.race([p, new Promise((_, reject) => {
 })]);
 
 (async () => {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  const browser = await launchBrowser({headless:true});
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 900}});
     page.setDefaultTimeout(11000);

@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const {launchBrowser, contextOptions} = require('./browser.cjs');
 const {url} = JSON.parse(fs.readFileSync(process.argv[2]));
 assert.equal(new URL(url).hostname, '127.0.0.1');
 const bar = '#hermes-profile-buttons';
@@ -12,7 +12,7 @@ const ordered = (page, selector) => page.locator(selector).evaluateAll(items => 
 const waitNames = (page, names) => page.waitForFunction(names => JSON.stringify([...document.querySelectorAll('.hpb-list button')].map(e => e.dataset.profile)) === JSON.stringify(names), names);
 
 async function open(browser, options) {
-  const page = await browser.newPage({locale: 'en-US', reducedMotion: 'reduce', ...options});
+  const page = await browser.newPage(contextOptions({locale: 'en-US', reducedMotion: 'reduce', ...options}));
   page.setDefaultTimeout(10000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -145,7 +145,7 @@ async function flyouts(page, label, pending) {
 }
 
 (async () => {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  const browser = await launchBrowser({headless:true});
   try {
     for (const [label, width, height, touch] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true], ['tablet-820', 820, 1180, true], ['landscape', 844, 390, true]]) {
       const {page, errors, pending} = await open(browser, {viewport: {width, height}, isMobile: touch, hasTouch: touch});
@@ -260,6 +260,12 @@ async function flyouts(page, label, pending) {
       if (label === 'mobile') {
         await page.locator('#msg').tap();
         await page.locator('#msg').fill('Test: viewport with the on-screen keyboard space reserved.');
+        // Establish the starting focus after the native flyout/queue close
+        // and its animation frames, before changing the emulated viewport.
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.waitForFunction(() => !_loadingSessionId && !document.getElementById('composerBox').inert);
+        await page.locator('#msg').focus();
+        await page.waitForFunction(() => document.activeElement?.id === 'msg' && !_loadingSessionId);
         // Headless Chromium cannot open an OS IME. Exercise its equivalent reduced viewport.
         await page.setViewportSize({width, height: height - 315});
         await page.waitForFunction(() => {

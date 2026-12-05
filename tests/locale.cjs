@@ -1,12 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const {launchBrowser} = require('./browser.cjs');
 
 async function main() {
   const base = new URL(process.argv[2]);
   assert.equal(base.hostname, '127.0.0.1', 'Run this test on an isolated, seeded WebUI only');
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH, headless: true});
+  const browser = await launchBrowser({headless:true});
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 900}, locale: 'en-US'});
     const errors = [];

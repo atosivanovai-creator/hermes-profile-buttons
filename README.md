@@ -7,19 +7,20 @@ Switch profiles in one click from a row above the chat input. Each button reopen
 - On an overflowing row, hover to reveal a mouse-draggable scroll thumb or use the mouse wheel to scroll sideways. At either edge the wheel returns to its normal behavior.
 - Supports all Hermes WebUI languages and follows the selected language without a reload.
 - If a remembered chat is unavailable, the extension tries another eligible chat. A temporary load error leaves the remembered choice intact. If the switch cannot finish, it restores the prior profile and chat when no newer navigation has taken over.
+- The composer remains locked until the chat and its draft are confirmed, including when another native navigation supersedes a switch. If loading fails, reselect the mounted chat to retry or open a new chat. Slow switches visibly dim the composer without moving it.
 - WebUI controls the conversations list. The profile row steps out of the way when a composer card or the terminal is open.
 
 This is an unofficial extension for [Hermes WebUI](https://github.com/nesquena/hermes-webui), not Hermes Desktop, the Hermes dashboard, or Open WebUI.
 
 ## Install
 
-1. Download `profile-buttons-1.5.9.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
+1. Download `profile-buttons-1.5.12.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
 2. On the machine or container running WebUI, find its active state directory (`HERMES_WEBUI_STATE_DIR` if set, typically `$HERMES_HOME/webui` or `~/.hermes/webui`). Extract the `profile-buttons` directory into `<state-dir>/extensions/`.
 3. Add the entry below to `installed` in `<state-dir>/extension-install-manifest.json`. Preserve the other entries. If the file does not exist, create it with `{"version": 1, "installed": {}}` first.
 
 ```json
 "profile-buttons": {
-  "version": "1.5.9",
+  "version": "1.5.12",
   "files": [
     "README.md", "extension.json", "manifest.json",
     "assets/profile-buttons.js", "assets/profile-buttons.css", "SHA256SUMS"
@@ -33,7 +34,7 @@ If your WebUI already uses a custom extension directory or manifest, follow its 
 
 ## Compatibility and data
 
-Tested with Hermes WebUI `v0.52.732` and Chromium. Requires Hermes WebUI’s manifest loader, extension-owned browser storage, and native profile and chat navigation. Configuration uses `hermesExt.register`; the **New profile** button also needs `openProfileCreate`. Navigation relies on internal WebUI helpers that can change between releases. The extension does not run in WebUI’s enforced single-profile mode.
+Tested with Hermes WebUI `v0.52.732` and `exp-v0.52.773` in Chromium and Firefox. CDP touch gestures and forced classic scrollbars are checked in Chromium; Firefox narrow-view checks do not emulate a physical mobile browser. Requires Hermes WebUI’s manifest loader, extension-owned browser storage, and native profile and chat navigation. Configuration uses `hermesExt.register`; the **New profile** button also needs `openProfileCreate`. Navigation relies on internal WebUI helpers that can change between releases. The extension does not run in WebUI’s enforced single-profile mode.
 
 The extension stores your selection, button order, and last chat IDs in your browser, including which chat was opened as a temporary fallback. It uses the signed-in WebUI session and sends no data to external services. No sidecar, native host, or changes to Hermes core are required.
 
@@ -47,8 +48,8 @@ To disable or uninstall, open **Settings → Extensions → Profile Buttons**, t
 
 ![Profile buttons above the chat input in Hermes WebUI](docs/screenshots/profile-buttons-in-use.png)
 
-[Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [Settings](docs/screenshots/settings.png) · [Mobile with the on-screen keyboard open (1.5.9)](https://github.com/atosivanovai-creator/hermes-webui-extensions/blob/bd6bfca85dc7dde9d7e974cfedf7b8698377aa24/review/pr-118/mobile-keyboard-native.jpg)
+[Desktop](docs/screenshots/desktop.png) · [Mobile](docs/screenshots/mobile.png) · [Settings](docs/screenshots/settings.png) · [Real phone with the on-screen keyboard open (1.5.12)](https://github.com/atosivanovai-creator/hermes-webui-extensions/blob/7ad7fa318269070aa77f8d5de8c2388a3ab67c8f/review/pr-118/mobile-keyboard-native.jpg)
 
-[1.5.9 review screenshots and measurements](https://github.com/atosivanovai-creator/hermes-webui-extensions/tree/bd6bfca85dc7dde9d7e974cfedf7b8698377aa24/review/pr-118#readme) cover switching, overflow, and both light and dark themes. Local browser tests passed on WebUI `v0.52.732` and `df51ba7e8`.
+[1.5.12 review screenshots and measurements](https://github.com/atosivanovai-creator/hermes-webui-extensions/tree/7ad7fa318269070aa77f8d5de8c2388a3ab67c8f/review/pr-118#readme) cover switching, recovery, overflow, both themes, Firefox labels, and owner-supplied phone and Zen captures. Local install-ZIP checks passed on three pinned WebUI revisions in Chromium and Firefox; see the linked evidence for coverage and limitations.
 
 See [browser verification](tests/README.md), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md).

@@ -37,6 +37,12 @@ run(async ({page, root}) => {
   await page.locator('button[data-settings-section=extensions]:visible').click();
   await page.locator('[data-extensions-tab=installed]').click();
   await page.waitForFunction(() => !!document.querySelector('.extension-installed-row[data-extension-id=profile-buttons]'));
+  // The host's concurrent status/gallery renders can leave an older row
+  // painted even though Configure has registered. Confirm the real runtime
+  // registration, then invoke the native refresh before testing its control.
+  // Do not fabricate the button or call the extension's editor directly.
+  await page.waitForFunction(() => window.HermesExtensionSettings?._configureStateForExtension('profile-buttons').available === true);
+  await page.evaluate(() => loadExtensionsGallery());
   const configure = page.locator('button[data-extension-configure-id=profile-buttons]:visible');
   await configure.waitFor();
   await configure.click();

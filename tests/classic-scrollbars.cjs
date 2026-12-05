@@ -74,7 +74,15 @@ run(async ({page})=>{
   assert.equal(wide.classicStrip,0);
   assert.equal(wide.navHeight,short.navHeight,'Overflow must not change row height');
   assert.ok(wide.centers<=1 && parseFloat(wide.end)>0 && parseFloat(wide.start)===0);
+  assert.equal(wide.count,19);
+  assert.equal(wide.end,'24px');
+  await page.mouse.move(10,10);
+  assert.equal(await page.locator('.hpb-scroll-track').isVisible(),false);
   await shot(page,'desktop-overflow-edge-fade');
+  await page.locator(name).hover();
+  await page.locator('.hpb-scroll-thumb').waitFor({state:'visible'});
+  await shot(page,'desktop-overflow-hover');
+  await page.mouse.move(10,10);
   await page.locator(name).evaluate(list=>{list.scrollLeft=list.scrollWidth;});
   await waitEdges(page,true,false);
   const end=await read(page);
