@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.15
+
+- Before a superseding native New Chat releases input, confirm that its chat, the browser profile and the server's active profile agree. Keep the newer chat and stay paused with a recovery note when the profile cannot be read or confirmed. If the cookie and client label disagree, walk the ordinary native switch path through the authoritative profile and back instead of posting directly to the profile endpoint, then require the single-profile sidebar scope to agree too.
+- Move the long-wait note out of flow above the profile row, so showing it moves the row by zero pixels, and cap it to the composer width.
+- Clear the screen-reader switching announcement once a protected switch or recovery releases, and announce the real active profile after a draft-restoration or profile-verification recovery.
+- Name the profile buttons as a usable recovery path in the long-wait and unconfirmed-profile messages, and keep all supported translations in step.
+
 ## 1.5.14
 
 - Let the source profile button leave a long roster request, profile-switch POST, or new-chat POST without waiting for the obsolete response.
