@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.16
+
+- Rely on native WebUI profile switching and allow its requests to settle. Keep draft protection and recovery for extension-owned chat navigation.
+- Show long-wait feedback without shifting the composer; keep persistent recovery messages in the layout and restore focus after a confirmed native new chat.
+
+
 ## 1.5.15
 
 - Before a superseding native New Chat releases input, confirm that its chat, the browser profile and the server's active profile agree. Keep the newer chat and stay paused with a recovery note when the profile cannot be read or confirmed. If the cookie and client label disagree, walk the ordinary native switch path through the authoritative profile and back instead of posting directly to the profile endpoint, then require the single-profile sidebar scope to agree too.

@@ -168,13 +168,14 @@ assert.equal(new URL(url).hostname, '127.0.0.1');
     await idle();
     assert.equal((await page.evaluate(() => api('/api/profile/active'))).name, 'default');
     await recovery.waitFor();
-    assert.match(await recovery.textContent(), /profile alpha.*previous chat.*start a new chat.*active profile: default/i);
+    assert.match(await recovery.textContent(), /profile alpha.*previous chat.*start a new chat.*active profile: default\. The message box is paused/i);
     await clearRoutes();
     await page.locator('#btnNewChat:visible, #btnTitlebarNewChat:visible').first().click();
     await page.waitForFunction(() => S.session?.session_id !== 'main_recent' && S.session?.profile === 'default');
     await recovery.waitFor({state:'hidden',timeout:3000});
     assert.equal(await page.locator('#composerBox').evaluate(el => el.inert), false);
-    console.log('PASS a failed source reload is explained; the native New Chat control clears the lock');
+    await page.waitForFunction(()=>document.activeElement?.id==='msg');
+    console.log('PASS a failed source reload is explained; the native New Chat control clears the lock and restores focus');
 
     const saveAlphaParent = () => page.evaluate(sid => hermesExt.storage.forExtension('profile-buttons').set('lastSession:alpha', sid), parent);
     await saveAlphaParent();
