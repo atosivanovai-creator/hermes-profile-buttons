@@ -14,13 +14,13 @@ This is an unofficial extension for [Hermes WebUI](https://github.com/nesquena/h
 
 ## Install
 
-1. Download `profile-buttons-1.5.16.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
+1. Download `profile-buttons-1.5.17.zip` and `SHA256SUMS.txt` from this repository’s **Releases** page. Verify the archive with `sha256sum -c SHA256SUMS.txt`.
 2. On the machine or container running WebUI, find its active state directory (`HERMES_WEBUI_STATE_DIR` if set, typically `$HERMES_HOME/webui` or `~/.hermes/webui`). Extract the `profile-buttons` directory into `<state-dir>/extensions/`.
 3. Add the entry below to `installed` in `<state-dir>/extension-install-manifest.json`. Preserve the other entries. If the file does not exist, create it with `{"version": 1, "installed": {}}` first.
 
 ```json
 "profile-buttons": {
-  "version": "1.5.16",
+  "version": "1.5.17",
   "files": [
     "README.md", "extension.json", "manifest.json",
     "assets/profile-buttons.js", "assets/profile-buttons.css", "SHA256SUMS"

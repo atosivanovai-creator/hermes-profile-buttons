@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.17
+
+- Fix duplicate punctuation in recovery notices.
+
 ## 1.5.16
 
 - Rely on native WebUI profile switching and allow its requests to settle. Keep draft protection and recovery for extension-owned chat navigation.
